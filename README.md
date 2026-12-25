@@ -118,3 +118,7 @@ the gate gets no credit for catching wrong values, only for stopping writes nobo
 .venv/bin/pytest            # fast, no services needed
 .venv/bin/pytest -m live    # needs the local stack; resets its data
 ```
+
+## License
+
+[MIT](LICENSE)
