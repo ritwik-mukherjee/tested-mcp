@@ -1,0 +1,43 @@
+# Local Invoice Ninja v5, based on github.com/invoiceninja/dockerfiles (debian branch).
+name: tested-mcp-invoiceninja
+services:
+  app:
+    image: invoiceninja/invoiceninja-debian:latest
+    env_file: .env
+    volumes:
+      - app_public:/var/www/html/public
+      - app_storage:/var/www/html/storage
+    depends_on:
+      mysql: { condition: service_healthy }
+      redis: { condition: service_healthy }
+  nginx:
+    image: nginx:alpine
+    ports: ["127.0.0.1:8012:80"]
+    volumes:
+      - ./nginx:/etc/nginx/conf.d:ro
+      - app_public:/var/www/html/public:ro
+      - app_storage:/var/www/html/storage:ro
+    depends_on:
+      app: { condition: service_healthy }
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_DATABASE: ninja
+      MYSQL_USER: ninja
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes: [mysql_data:/var/lib/mysql]
+    healthcheck:
+      # TCP, because the first-run temporary server only listens on the socket.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uninja -p$$MYSQL_PASSWORD"]
+      interval: 5s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+volumes:
+  app_public:
+  app_storage:
+  mysql_data:

@@ -1,0 +1,6 @@
+{
+  "POST /api/v1/charts/calculated_fields": "read",
+  "POST /api/v1/charts/chart_summary_v2": "read",
+  "POST /api/v1/charts/totals_v2": "read",
+  "POST /api/v1/search": "read"
+}

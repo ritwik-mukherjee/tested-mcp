@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+# Raw captures hold live sessions and personal data. Only scrubbed ones are committed.
+*.har
+!*.scrubbed.har
+*.session.json
+.DS_Store
+targets/*/seed.sql
+benchmarks/**/runs/
+
+# Local leftovers with machine-specific paths.
+recovered-other-drift-version/

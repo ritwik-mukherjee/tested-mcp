@@ -1,0 +1,13 @@
+# The only requests `tested-mcp drift probe` may send. All are GETs, with the parameters the real
+# app uses, because `include` changes which fields come back.
+- {tool: get_clients, query: {include: group_settings, sort: id|desc, per_page: 10, page: 1, status: active}}
+- {tool: get_clients_by_id, id_from: get_clients, query: {include: group_settings}}
+- {tool: get_products, query: {sort: id|desc, per_page: 10, page: 1, status: active}}
+- {tool: get_products_by_id, id_from: get_products}
+- {tool: get_invoices, query: {include: "client.group_settings,project", sort: id|desc, per_page: 10, page: 1, status: active}}
+- tool: get_invoices_by_id
+  id_from: get_invoices
+  query: {include: "paymentables,payments,client.group_settings", show_schedule: "true", is_locked: "true"}
+- {tool: get_payments, query: {include: "client,invoices", per_page: 50, page: 1, status: active}}
+- {tool: get_users, query: {status: active, sort: created_at|desc}}
+- {tool: get_statics}

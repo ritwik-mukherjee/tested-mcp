@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tested-mcp"
+version = "0.1.0"
+description = "Turn captured browser traffic into a safe, evaluated MCP server"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2", "typer>=0.12", "mcp>=2,<3", "httpx>=0.27", "pyyaml>=6"]
+
+[project.optional-dependencies]
+evals = ["anthropic>=1", "playwright>=1.45"]
+dev = ["tested-mcp[evals]", "pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+tested-mcp = "tested_mcp.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tested_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: needs the local Invoice Ninja stack running"]
+addopts = "-m 'not live'"

@@ -1,0 +1,8 @@
+{
+  "breaking": 0,
+  "exit_code": 0,
+  "app": "invoiceninja",
+  "source": "probe",
+  "checked": 9,
+  "findings": []
+}
