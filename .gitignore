@@ -14,3 +14,13 @@ benchmarks/**/runs/
 
 # Local leftovers with machine-specific paths.
 recovered-other-drift-version/
+targets/licence-portal/portal.db*
+
+# Rendered video.
+launch/out/
+
+# Licensed music. Mixkit allows it in videos, not as a file to hand out.
+launch/music/*.mp3
+
+# Screenshots of real public pages, kept out of the repository.
+launch/shots/real/
