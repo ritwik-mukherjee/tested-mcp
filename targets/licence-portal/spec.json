@@ -1,0 +1,518 @@
+{
+  "spec_version": 1,
+  "name": "licence-portal",
+  "base_url": "http://127.0.0.1:8013",
+  "auth": {
+    "header_names": [
+      "x-portal-session"
+    ],
+    "cookie_names": []
+  },
+  "static_headers": {},
+  "endpoints": [
+    {
+      "name": "get_portal_licences",
+      "method": "GET",
+      "path": "/portal/api/licences",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": null,
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string"
+                },
+                "class": {
+                  "type": "string"
+                },
+                "expires_on": {
+                  "type": "string"
+                },
+                "holder": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "number": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "address",
+                "class",
+                "expires_on",
+                "holder",
+                "id",
+                "number"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 2
+    },
+    {
+      "name": "get_portal_licences_by_id",
+      "method": "GET",
+      "path": "/portal/api/licences/{id}",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [
+        "id"
+      ],
+      "query_schema": null,
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "address": {
+                "type": "string"
+              },
+              "class": {
+                "type": "string"
+              },
+              "expires_on": {
+                "type": "string"
+              },
+              "holder": {
+                "type": "string"
+              },
+              "id": {
+                "type": "integer"
+              },
+              "number": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "address",
+              "class",
+              "expires_on",
+              "holder",
+              "id",
+              "number"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 2
+    },
+    {
+      "name": "post_portal_login",
+      "method": "POST",
+      "path": "/portal/api/login",
+      "kind": "write",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": null,
+      "request_content_type": "application/json",
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "licence_number": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "licence_number",
+          "password"
+        ]
+      },
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "session_token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_token"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 2
+    },
+    {
+      "name": "get_portal_notices",
+      "method": "GET",
+      "path": "/portal/api/notices",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": null,
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "body": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "body",
+                "id",
+                "title"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 2
+    },
+    {
+      "name": "get_portal_offices",
+      "method": "GET",
+      "path": "/portal/api/offices",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": null,
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "counters": {
+                  "type": "integer"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "counters",
+                "id",
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 2
+    },
+    {
+      "name": "get_portal_renewals",
+      "method": "GET",
+      "path": "/portal/api/renewals",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": null,
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fee": {
+                  "type": "integer"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "licence_id": {
+                  "type": "integer"
+                },
+                "reference": {
+                  "type": "string"
+                },
+                "service_code": {
+                  "type": "string"
+                },
+                "slot_id": {
+                  "type": "integer"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "fee",
+                "id",
+                "licence_id",
+                "reference",
+                "service_code",
+                "slot_id",
+                "status"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 2
+    },
+    {
+      "name": "post_portal_renewals",
+      "method": "POST",
+      "path": "/portal/api/renewals",
+      "kind": "write",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": null,
+      "request_content_type": "application/json",
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "declaration": {
+            "type": "boolean"
+          },
+          "licence_id": {
+            "type": "integer"
+          },
+          "service_code": {
+            "type": "string"
+          },
+          "slot_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "declaration",
+          "licence_id",
+          "service_code",
+          "slot_id"
+        ]
+      },
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "fee": {
+                "type": "integer"
+              },
+              "id": {
+                "type": "integer"
+              },
+              "licence_id": {
+                "type": "integer"
+              },
+              "reference": {
+                "type": "string"
+              },
+              "service_code": {
+                "type": "string"
+              },
+              "slot_id": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "fee",
+              "id",
+              "licence_id",
+              "reference",
+              "service_code",
+              "slot_id",
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "status_codes": [
+        201
+      ],
+      "sample_count": 2
+    },
+    {
+      "name": "get_portal_services",
+      "method": "GET",
+      "path": "/portal/api/services",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": null,
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "fee": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "processing_days": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "code",
+                "fee",
+                "name",
+                "processing_days"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 2
+    },
+    {
+      "name": "get_portal_slots",
+      "method": "GET",
+      "path": "/portal/api/slots",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": {
+        "type": "object",
+        "properties": {
+          "office_id": {
+            "type": "string"
+          },
+          "weekday": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "office_id",
+          "weekday"
+        ]
+      },
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "office_id": {
+                  "type": "integer"
+                },
+                "remaining": {
+                  "type": "integer"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "weekday": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "date",
+                "id",
+                "office_id",
+                "remaining",
+                "time",
+                "weekday"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 2
+    }
+  ]
+}

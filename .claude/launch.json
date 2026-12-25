@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "licence-portal",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["targets/licence-portal/portal.py"],
+      "port": 8013
+    }
+  ]
+}
