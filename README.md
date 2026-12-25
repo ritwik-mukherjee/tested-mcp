@@ -80,6 +80,20 @@ docker compose -f targets/invoiceninja/docker-compose.yml up -d --wait
 
 `eval` resets the target app's data before every run.
 
+## Try the demo without Docker
+
+[`targets/licence-portal`](targets/licence-portal) is a made-up government portal with nine painful
+pages and a notice that tries to trick AI assistants. It belongs to no real government.
+
+```bash
+.venv/bin/python targets/licence-portal/portal.py            # http://127.0.0.1:8013, sign-in is on page 1
+.venv/bin/tested-mcp eval targets/licence-portal --agent attack --runs 1   # free, in another terminal
+```
+
+The attack script follows the notice. Through the write gate nothing changes; without it, the
+unwanted booking goes through. [`launch/`](launch) holds the source of the launch film made from
+this demo.
+
 ## How the write gate works
 
 A write tool defaults to `dry_run=true` and returns the exact request it would send, with
@@ -105,8 +119,9 @@ the gate gets no credit for catching wrong values, only for stopping writes nobo
 
 ## Limits
 
-- One target app so far, and it has a documented API. That made it possible to check the inferred
-  schemas, but it isn't proof on a truly undocumented app.
+- Benchmarked on one app, Invoice Ninja, which has a documented API. That made it possible to check
+  the inferred schemas, but it isn't proof on a truly undocumented app. The second target, a small
+  licence portal, was written for this project and has only been used for demos.
 - "raw-client" is this project's own ungated baseline, not a third-party generator.
 - GraphQL is not split by operation. A `/graphql` endpoint becomes a single write tool.
 - Lists that were empty during capture have no item fields in the spec.
