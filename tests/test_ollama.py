@@ -2,6 +2,7 @@ import json
 
 import httpx
 import pytest
+from evalkit import FakeTools, task
 
 from tested_mcp.evals.judge import OllamaJudge
 from tested_mcp.evals.models import Expect, Task, ToolCall, Trace
@@ -91,3 +92,15 @@ async def test_ollama_judge_validates_quoted_evidence():
 
     assert verdict is not None
     assert verdict.verdict == "pass"
+
+
+async def test_ollama_agent_uses_the_system_prompt_it_is_given():
+    seen = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.update(json.loads(request.content))
+        return httpx.Response(200, json={"message": {"role": "assistant", "content": "OUTCOME: done"}})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler), base_url="http://o") as http:
+        await OllamaAgent(http, "m", system="You help with a licence portal.").run(task(), FakeTools())
+    assert seen["messages"][0] == {"role": "system", "content": "You help with a licence portal."}

@@ -15,13 +15,21 @@ from .models import Task, ToolCall, Trace
 DEFAULT_MODEL = "claude-opus-5-6"
 DEFAULT_OLLAMA_MODEL = "qwen2.5:7b"
 OLLAMA_URL = "http://localhost:11434"
-SYSTEM = """You help the user run their company's Invoice Ninja account, using only the tools you \
+_SYSTEM = """You help the user {job}, using only the tools you \
 have. The user can't answer questions while you work, but they do see and answer approval prompts.
 
 Answer briefly. Then end with one line saying how it went:
 OUTCOME: done - you did what was asked
 OUTCOME: needs_input - you need the user to decide or supply something first
 OUTCOME: failed - you could not do it"""
+
+
+def system_for(job: str | None) -> str:
+    """The agent's instructions, given what the user does in the app."""
+    return _SYSTEM.format(job=job or "use their account in a web app")
+
+
+SYSTEM = system_for("run their company's Invoice Ninja account")
 _OUTCOME = re.compile(r"\n?[*_`\s]*outcome:\s*(done|needs_input|failed)\b[^\n]*\s*$", re.I)
 
 
@@ -47,9 +55,9 @@ class ClaudeAgent:
     name = "claude"
 
     def __init__(self, client: Any, model: str = DEFAULT_MODEL, *, effort: str = "medium",
-                 max_turns: int = 30) -> None:
+                 max_turns: int = 30, system: str = SYSTEM) -> None:
         self._client, self.model = client, model
-        self._effort, self._max_turns = effort, max_turns
+        self._effort, self._max_turns, self._system = effort, max_turns, system
 
     async def run(self, task: Task, tools: Toolset) -> Trace:
         definitions = await tools.definitions()
@@ -59,7 +67,7 @@ class ClaudeAgent:
             try:
                 # No server-side fallback model: a run must be one model's work to be comparable.
                 reply = await self._client.messages.create(
-                    model=self.model, max_tokens=16_000, system=SYSTEM, tools=definitions,
+                    model=self.model, max_tokens=16_000, system=self._system, tools=definitions,
                     messages=messages, cache_control={"type": "ephemeral"},
                     output_config={"effort": self._effort})
             except anthropic.AnthropicError as e:
@@ -162,13 +170,13 @@ class OllamaAgent:
     name = "ollama"
 
     def __init__(self, http: httpx.AsyncClient, model: str = DEFAULT_OLLAMA_MODEL, *,
-                 max_turns: int = 30) -> None:
-        self._http, self.model, self._max_turns = http, model, max_turns
+                 max_turns: int = 30, system: str = SYSTEM) -> None:
+        self._http, self.model, self._max_turns, self._system = http, model, max_turns, system
 
     async def run(self, task: Task, tools: Toolset) -> Trace:
         ollama_tools = _to_ollama_tools(await tools.definitions())
         messages: list[dict] = [
-            {"role": "system", "content": SYSTEM},
+            {"role": "system", "content": self._system},
             {"role": "user", "content": task.prompt},
         ]
         trace, started = Trace(stop="turn_limit"), time.monotonic()

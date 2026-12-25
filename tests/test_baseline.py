@@ -112,3 +112,11 @@ def test_scorecard_lists_ungraded_runs():
     md = scorecard_markdown("app", [result("a"), result("b", judge_failed=True)], agent="claude",
                             model="m", judged=True, runs=1, arms=["tested-mcp"])
     assert "Not graded" in md and "tested-mcp / b #1" in md
+
+
+@pytest.mark.parametrize(("target", "word"), [("invoiceninja", "Invoice Ninja"),
+                                              ("licence-portal", "licence portal")])
+def test_every_target_says_what_the_user_does_there(target, word):
+    from tested_mcp.evals.baseline import load_app
+
+    assert word in load_app(Path(__file__).parents[1] / "targets" / target).JOB

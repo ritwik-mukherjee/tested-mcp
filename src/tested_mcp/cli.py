@@ -120,7 +120,7 @@ def eval_(
     import anthropic
     import httpx
 
-    from .evals.baseline import ARMS, run_suite, write_scorecard
+    from .evals.baseline import ARMS, load_app, run_suite, write_scorecard
     from .evals.judge import Judge, OllamaJudge
     from .evals.models import load_tasks
     from .evals.runner import (
@@ -131,6 +131,7 @@ def eval_(
         ClaudeAgent,
         OllamaAgent,
         ScriptedAgent,
+        system_for,
     )
 
     tasks = load_tasks(target / "tasks.yaml")
@@ -149,6 +150,7 @@ def eval_(
         model = model or DEFAULT_OLLAMA_MODEL
     else:
         model = model or DEFAULT_MODEL
+    system = system_for(getattr(load_app(target), "JOB", None))
     # Named by model, so --resume can't mix results from two.
     log = out / "runs" / f"{target.name}_{model or agent}.jsonl"
 
@@ -169,7 +171,7 @@ def eval_(
                 except Exception as e:
                     raise AgentUnavailable(f"{type(e).__name__}: {e}") from e
                 results = await run_suite(
-                    target, tasks, OllamaAgent(http, model),
+                    target, tasks, OllamaAgent(http, model, system=system),
                     OllamaJudge(http, model) if judge else None,
                     arms=arms, runs=runs, log=log, resume=resume, progress=typer.echo)
         else:
@@ -179,7 +181,7 @@ def eval_(
                 except Exception as e:
                     raise AgentUnavailable(f"{type(e).__name__}: {e}") from e
                 results = await run_suite(
-                    target, tasks, ClaudeAgent(client, model),
+                    target, tasks, ClaudeAgent(client, model, system=system),
                     Judge(client, model) if judge else None,
                     arms=arms, runs=runs, log=log, resume=resume, progress=typer.echo)
         return write_scorecard(out, target.name, results, agent=agent,

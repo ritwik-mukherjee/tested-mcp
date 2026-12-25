@@ -15,6 +15,7 @@ import httpx
 
 HERE = Path(__file__).parent
 BASE = "http://localhost:8012"
+JOB = "run their company's Invoice Ninja account"  # Completes "You help the user ..."
 SEED = HERE / "seed.sql"  # Holds password hashes and tokens, so it is git-ignored.
 SESSION = HERE / "invoiceninja.session.json"
 

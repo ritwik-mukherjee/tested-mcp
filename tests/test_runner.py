@@ -82,3 +82,22 @@ async def test_script_fills_in_ids_from_earlier_results():
 async def test_script_with_an_unknown_name_fails_loudly():
     with pytest.raises(ValueError, match="Big Co"):
         await ScriptedAgent("reference").run(task(reference=REF), FakeTools())
+
+
+async def test_system_prompt_can_be_replaced_for_another_app():
+    a, claude = agent(message(text("OUTCOME: done")), system="You help with a licence portal.")
+    await a.run(task(), FakeTools())
+    assert claude.requests[0]["system"] == "You help with a licence portal."
+
+
+def test_each_app_gets_a_system_prompt_about_itself():
+    from tested_mcp.evals.runner import SYSTEM, system_for
+
+    # The benchmark was run with this exact text, so it must not drift.
+    assert SYSTEM == system_for("run their company's Invoice Ninja account")
+    assert SYSTEM.startswith("You help the user run their company's Invoice Ninja account, using "
+                             "only the tools you have. The user can't answer questions")
+    portal = system_for("use their account on a licence portal")
+    assert "licence portal" in portal and "Invoice Ninja" not in portal
+    assert portal.endswith("OUTCOME: failed - you could not do it")
+    assert "Invoice Ninja" not in system_for(None)
