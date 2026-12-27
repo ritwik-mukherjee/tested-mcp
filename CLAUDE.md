@@ -16,7 +16,8 @@ setup, commands and limits. This file has what the README and code don't say.
   drift checks and `launch/demo.py film` are free.
 - **No invented numbers.** Anything not run says so. Scripted runs are never called a benchmark.
 - Never commit secrets, raw captures, music files, the rendered video, or screenshots of real sites.
-  `.gitignore` covers all of them.
+  `.gitignore` covers all of them. **One exception, approved by the owner on 27 December 2026:** the
+  screenshots in `site/assets/real/`, which the website shows. It covers that folder only.
 
 ## Map
 
@@ -29,6 +30,7 @@ setup, commands and limits. This file has what the README and code don't say.
 | `targets/<app>` | One folder per app: `spec.json`, `tools.yaml`, `tasks.yaml`, `capture.py`, `app.py` |
 | `benchmarks` | Saved results. The scorecard is rebuilt from the JSON files beside it |
 | `launch` | The launch film. See `launch/README.md` |
+| `site` | The website: plain HTML, CSS and JavaScript, no build step |
 
 To add a target, copy the shape of `targets/licence-portal`. Its `app.py` must provide `BASE`, `JOB`,
 `reset`, `snapshot`, `sign_in`, `expire_sessions` and `browser_sign_in`.
