@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tested-mcp</title>
 <meta name="description" content="Turn a recording of a web app you own into tools for AI agents. They can look things up freely. Every change waits for your yes.">
-<meta name="theme-color" content="#0e3b2c">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="tested-mcp: it asks before it touches anything">
 <meta property="og:description" content="Turn a recording of a web app you own into tools for AI agents. Every change waits for your yes.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd23f' d='M2 7h28v5a4 4 0 0 0 0 8v5H2v-5a4 4 0 0 0 0-8z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0c0f'/%3E%3Cpath d='M9 16.5l5 5 9.5-11' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;500;700&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Host+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,82 +19,95 @@
 
 <header class="hero">
   <nav class="nav wrap" aria-label="Main">
-    <a class="logo" href="#top" id="top"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 1h30v5a4 4 0 0 0 0 8v5H1v-5a4 4 0 0 0 0-8z"/></svg>tested-mcp</a>
+    <a class="logo" href="#top" id="top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M9 16.5l5 5 9.5-11"/></svg>tested-mcp</a>
     <div class="nav-links">
       <a href="#how">How it works</a>
       <a href="#results">Results</a>
       <a href="#install">Install</a>
-      <a class="nav-git" href="https://github.com/ritwik-mukherjee/tested-mcp">GitHub</a>
     </div>
+    <a class="btn btn-small" href="https://github.com/ritwik-mukherjee/tested-mcp">GitHub</a>
   </nav>
 
-  <div class="hero-grid wrap">
-    <div class="hero-copy">
-      <h1>It asks before it touches anything.</h1>
+  <div class="hero-copy wrap">
+    <h1>It asks before it touches anything.</h1>
+    <div>
       <p class="lede">tested-mcp turns a recording of a web app into tools an AI agent can use. The agent can look things up freely. Every change waits for your yes.</p>
       <div class="actions">
-        <a class="btn btn-ticket" href="https://github.com/ritwik-mukherjee/tested-mcp">View on GitHub</a>
-        <a class="btn btn-line" href="#how">See how it works</a>
+        <a class="btn" href="https://github.com/ritwik-mukherjee/tested-mcp">View on GitHub</a>
+        <a class="btn btn-quiet" href="#how">See how it works</a>
       </div>
-    </div>
-
-    <div class="demo" id="demo" data-state="pending">
-      <p class="said"><span>You asked</span>Umbrella Ltd’s phone number has changed to 555-0144. Please update it.</p>
-
-      <div class="ticket-wrap">
-        <div class="ticket">
-          <div class="t-main">
-            <p class="t-top"><span>Request to change</span><span>Good for one use</span></p>
-            <p class="t-title">Umbrella Ltd</p>
-            <p class="t-change"><span class="mono">phone</span> <s>555-0133</s> <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h21M16 1l5 5-5 5"/></svg><span class="sr">to</span> <b>555-0144</b></p>
-            <p class="t-foot" id="foot">Nothing has been sent yet.</p>
-            <button class="t-reject" type="button" id="reject">Reject</button>
-          </div>
-          <button class="t-stub" type="button" id="approve"><span>Approve</span></button>
-          <span class="stamp" id="stamp" aria-hidden="true"></span>
-        </div>
-      </div>
-
-      <div class="file">
-        <p class="file-row"><span>On file</span><b>Umbrella Ltd</b><b class="mono" id="phone">555-0133</b></p>
-        <p class="file-msg" id="msg" role="status">Tear off the stub to approve, or reject it.</p>
-        <p class="file-acts" id="acts" hidden><button type="button" id="reuse">Use the ticket again</button><button type="button" id="again">Start over</button></p>
-      </div>
-      <p class="fine">A replay with test data, not a live agent. The task and the reply come from a recorded benchmark run. In the real tool, you approve in your terminal.</p>
     </div>
   </div>
+
+  <div class="stage wrap">
+    <canvas class="glass" aria-hidden="true"></canvas>
+    <div class="window" id="demo" data-state="pending">
+      <div class="chat">
+        <p class="said">Umbrella Ltd’s phone number has changed to 555-0144. Please update it.</p>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.6c0 4.4-3 7.8-7.5 9.4-4.5-1.6-7.5-5-7.5-9.4V6z"/><path class="tick" d="M8.7 12l2.4 2.4 4.3-4.7"/></svg></span>
+            <div><b>Allow this change?</b><code>put_clients_by_id</code></div>
+            <span class="badge" id="stamp">Approval required</span>
+          </div>
+          <dl>
+            <div><dt>Client</dt><dd>Umbrella Ltd</dd></div>
+            <div><dt>Phone</dt><dd><s>555-0133</s><span class="sr"> to </span><ins>555-0144</ins></dd></div>
+          </dl>
+          <div class="card-foot">
+            <button class="btn" type="button" id="approve">Approve once</button>
+            <button class="btn btn-quiet" type="button" id="reject">Reject</button>
+            <span id="foot">Nothing has been sent yet.</span>
+          </div>
+        </div>
+        <div class="answer">
+          <p id="msg" role="status">Your turn. Approve it or reject it.</p>
+          <p class="acts" id="acts" hidden><button type="button" id="reuse">Use the approval again</button><button type="button" id="again">Start over</button></p>
+        </div>
+      </div>
+      <aside class="record" aria-label="Client record">
+        <p class="record-top">On file</p>
+        <p class="record-name">Umbrella Ltd</p>
+        <dl>
+          <div><dt>Phone</dt><dd id="phone">555-0133</dd></div>
+          <div><dt>Changes sent</dt><dd id="sent">0</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+  <div class="wrap"><p class="fine">A replay with test data, not a live agent. The task and the reply come from a recorded benchmark run. In the real tool, you approve in your terminal.</p></div>
 </header>
 
 <main id="main">
   <section class="know" aria-labelledby="know-h">
     <div class="wrap know-head">
       <h2 id="know-h">You know these websites.</h2>
-      <p>Five things between you and the one thing you came to do.</p>
+      <p>Five things that stand between you and the one thing you came to do.</p>
     </div>
     <div class="wall" aria-hidden="true"><div class="wall-track" id="wall"></div></div>
 
-    <ol class="stack wrap">
-      <li class="sheet s1">
-        <div class="sheet-copy"><span class="num" aria-hidden="true">1</span><h3>A pop-up, before you start.</h3><p>IRCTC, train tickets</p></div>
-        <div class="sheet-pic"><img src="assets/real/irctc-popup.jpg" width="1280" height="800" alt="IRCTC home page dimmed behind a pop-up that asks you to select your preferred language."></div>
+    <ul class="tiles wrap">
+      <li class="tile t-irctc">
+        <div class="pic"><img src="assets/real/irctc-popup.jpg" width="1280" height="800" loading="lazy" alt="IRCTC home page dimmed behind a pop-up that asks you to select your preferred language."></div>
+        <h3>A pop-up, before you start.</h3><p>IRCTC, train tickets</p>
       </li>
-      <li class="sheet wide s2">
-        <div class="sheet-copy"><span class="num" aria-hidden="true">2</span><h3>Pick your state first.</h3><p>Sarathi, driving licences</p></div>
-        <div class="sheet-pic"><img src="assets/real/sarathi-state.jpg" width="1500" height="178" loading="lazy" alt="Sarathi notice: online services are available only for the states listed, above a drop-down labelled Select State Name."></div>
+      <li class="tile t-challan">
+        <div class="pic"><img src="assets/real/echallan.jpg" width="1300" height="650" loading="lazy" alt="eChallan payment form asking for a challan number and a captcha."></div>
+        <h3>Prove you’re human.</h3><p>eChallan, traffic fines</p>
       </li>
-      <li class="sheet wide s3">
-        <div class="sheet-copy"><span class="num" aria-hidden="true">3</span><h3>Bring the right browser.</h3><p>Sarathi again</p></div>
-        <div class="sheet-pic pair"><img src="assets/real/sarathi-browser.jpg" width="1600" height="68" loading="lazy" alt="Best viewed in Google Chrome 140+, Microsoft Edge 140+, Mozilla Firefox 140+, and Opera 120+ browsers."><img src="assets/real/sarathi-screen.jpg" width="950" height="76" loading="lazy" alt="Recommended screen resolution: 1366 by 768 or higher."></div>
+      <li class="tile t-state">
+        <div class="pic"><img src="assets/real/sarathi-state.jpg" width="1500" height="178" loading="lazy" alt="Sarathi notice: online services are available only for the states listed, above a drop-down labelled Select State Name."></div>
+        <h3>Pick your state first.</h3><p>Sarathi, driving licences</p>
       </li>
-      <li class="sheet s4">
-        <div class="sheet-copy"><span class="num" aria-hidden="true">4</span><h3>Follow the flowchart.</h3><p>RTI Online, information requests</p></div>
-        <div class="sheet-pic"><img src="assets/real/rti-flow.jpg" width="1300" height="926" loading="lazy" alt="RTI flowchart branching through replies, transfers, appeals and complaints, with waits of 5 to 90 days."></div>
+      <li class="tile t-browser">
+        <div class="pic"><img src="assets/real/sarathi-browser.jpg" width="1600" height="68" loading="lazy" alt="Best viewed in Google Chrome 140+, Microsoft Edge 140+, Mozilla Firefox 140+, and Opera 120+ browsers."><img src="assets/real/sarathi-screen.jpg" width="950" height="76" loading="lazy" alt="Recommended screen resolution: 1366 by 768 or higher."></div>
+        <h3>Bring the right browser.</h3><p>Sarathi again</p>
       </li>
-      <li class="sheet s5">
-        <div class="sheet-copy"><span class="num" aria-hidden="true">5</span><h3>Prove you’re human.</h3><p>eChallan, traffic fines</p></div>
-        <div class="sheet-pic"><img src="assets/real/echallan.jpg" width="1300" height="650" loading="lazy" alt="eChallan payment form asking for a challan number and a captcha."></div>
+      <li class="tile t-rti">
+        <div class="pic"><img src="assets/real/rti-flow.jpg" width="1300" height="926" loading="lazy" alt="RTI flowchart branching through replies, transfers, appeals and complaints, with waits of 5 to 90 days."></div>
+        <div><h3>Follow the flowchart.</h3><p>RTI Online, information requests</p></div>
       </li>
-    </ol>
+    </ul>
     <div class="wrap credit"><p class="fine">Real public pages, captured 25 December 2026. This project isn’t affiliated with any of them and has never been used on them.</p></div>
   </section>
 
@@ -122,12 +135,17 @@
     <div class="wrap">
       <h2 id="how-h">Here it is, working for real.</h2>
       <p class="sub">Built and tested on a local copy of Invoice Ninja, an invoicing app.</p>
-      <ol class="strip">
-        <li><h3>Record</h3><p>Use the app once in your browser and save its network traffic. Sign-in details and emails are stripped out.</p><code>tested-mcp scrub raw.har</code></li>
-        <li><h3>Build</h3><p>The traffic becomes a typed spec, then a server. Anything that might change data counts as a write.</p><code>tested-mcp ingest</code></li>
-        <li><h3>Approve</h3><p>Writes only preview until you agree. Your yes covers that exact request, once, for ten minutes.</p><code>tested-mcp approve ID</code></li>
-        <li><h3>Watch</h3><p>Apps change. A drift check compares new traffic with the spec and fails before your workflow does.</p><code>tested-mcp drift</code></li>
+      <ol class="steps">
+        <li><div class="shot" aria-hidden="true"><p><b>GET</b>/api/v1/clients</p><p><b>GET</b>/api/v1/clients/{id}</p><p><b>PUT</b>/api/v1/clients/{id}</p><p><b>POST</b>/api/v1/products/bulk</p></div>
+          <h3>Record</h3><p>Use the app once in your browser and save its network traffic. Sign-in details and emails are stripped out.</p></li>
+        <li><div class="shot tools" aria-hidden="true"><p>get_clients<em>Open</em></p><p>get_clients_by_id<em>Open</em></p><p>put_clients_by_id<em class="ask">Asks first</em></p><p>post_products_bulk<em class="ask">Asks first</em></p></div>
+          <h3>Build</h3><p>The traffic becomes a typed spec, then a server. Anything that might change data counts as a write.</p></li>
+        <li><div class="shot term" aria-hidden="true"><p><i>$</i> tested-mcp approve ID</p><p>Allow this exact request, once? [y/N]: <b>y</b></p><p>Give this token to the agent:</p><p>••••••••••••••••••••••</p></div>
+          <h3>Approve</h3><p>Writes only preview until you agree. Your yes covers that exact request, once, for ten minutes.</p></li>
+        <li><div class="shot term" aria-hidden="true"><p><i>$</i> tested-mcp drift har new.har spec.json</p><p class="no">Breaking drift found</p><p>GET /api/v1/clients</p><p>key removed, was always present</p></div>
+          <h3>Watch</h3><p>Apps change. A drift check compares new traffic with the spec and fails before your workflow does.</p></li>
       </ol>
+      <p class="fine">Paths and tool names are from the Invoice Ninja build. The drift result is an example.</p>
     </div>
   </section>
 
@@ -189,7 +207,7 @@ python3 -m venv .venv
 .venv/bin/pip install -e '.[dev]'</code></pre>
           <button type="button" id="copy">Copy</button>
         </div>
-        <a class="btn btn-dark" href="https://github.com/ritwik-mukherjee/tested-mcp#use">Read the setup guide</a>
+        <a class="btn btn-light" href="https://github.com/ritwik-mukherjee/tested-mcp#use">Read the setup guide</a>
       </div>
       <div class="limits">
         <h3>Before you do</h3>

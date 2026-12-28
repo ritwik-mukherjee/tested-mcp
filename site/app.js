@@ -1,15 +1,15 @@
 const $ = id => document.getElementById(id);
 
-// The approval ticket. It follows the real gate's rules: nothing is sent without a yes, and a
-// token works once. The task, the reply and the error text are the project's own.
-const demo = $("demo"), ticket = demo.querySelector(".ticket");
+// The approval card. It follows the real gate's rules: nothing is sent without a yes, and an
+// approval works once. The task, the reply and the error text are the project's own.
+const demo = $("demo"), card = demo.querySelector(".card");
 
-function show(state, stamp, phone, html) {
+function show(state, badge, phone, html) {
   demo.dataset.state = state;
-  $("stamp").textContent = stamp;
+  $("stamp").textContent = badge;
   $("phone").textContent = phone;
+  $("sent").textContent = state === "used" ? "1" : "0";
   $("foot").textContent = { pending: "Nothing has been sent yet.", used: "Sent once.", rejected: "Never sent." }[state];
-  $("phone").classList.toggle("changed", state === "used");
   $("msg").innerHTML = html;
   $("approve").disabled = $("reject").disabled = state !== "pending";
   $("acts").hidden = state === "pending";
@@ -17,7 +17,7 @@ function show(state, stamp, phone, html) {
 }
 
 $("approve").onclick = () => {
-  show("used", "Used", "555-0144", "<b>Claude replied</b>Umbrella Ltd’s phone number is now 555-0144 (it was 555-0133).");
+  show("used", "Approved", "555-0144", "<b>Claude</b>Umbrella Ltd’s phone number is now 555-0144 (it was 555-0133).");
   $("reuse").focus({ preventScroll: true });
 };
 $("reject").onclick = () => {
@@ -26,15 +26,46 @@ $("reject").onclick = () => {
 };
 $("reuse").onclick = () => {
   $("msg").innerHTML = '<b class="no">Refused</b>This token was already used or never issued.';
-  ticket.classList.remove("shake");
-  void ticket.offsetWidth;
-  ticket.classList.add("shake");
+  card.classList.remove("shake");
+  void card.offsetWidth;
+  card.classList.add("shake");
 };
 $("again").onclick = () => {
-  ticket.classList.remove("shake");
-  show("pending", "", "555-0133", "Tear off the stub to approve, or reject it.");
+  card.classList.remove("shake");
+  show("pending", "Approval required", "555-0133", "Your turn. Approve it or reject it.");
   $("approve").focus({ preventScroll: true });
 };
+
+// Reeded glass: paint soft light once, then redraw it as narrow strips that each squeeze in a wider
+// slice, the way ribbed glass bends what is behind it.
+function glass(canvas) {
+  const w = canvas.width = Math.round(canvas.clientWidth), h = canvas.height = Math.round(canvas.clientHeight);
+  if (!w || !h) return;
+  const light = Object.assign(document.createElement("canvas"), { width: w, height: h }), l = light.getContext("2d");
+  const base = l.createLinearGradient(0, 0, w * .55, h);
+  [[0, "#070b1c"], [.42, "#14307f"], [.74, "#5f8df0"], [1, "#dbe6fb"]].forEach(([at, c]) => base.addColorStop(at, c));
+  l.fillStyle = base;
+  l.fillRect(0, 0, w, h);
+  [[.86, .1, .5, "#ff6a35"], [.7, .34, .34, "#ffc3a1"], [.98, .62, .42, "#2546c4"], [.1, .95, .4, "#0b1540"]].forEach(([x, y, r, c]) => {
+    const R = r * Math.max(w, h * 1.4), spot = l.createRadialGradient(x * w, y * h, 0, x * w, y * h, R);
+    spot.addColorStop(0, c);
+    spot.addColorStop(1, c + "00");
+    l.fillStyle = spot;
+    l.fillRect(0, 0, w, h);
+  });
+  const g = canvas.getContext("2d"), reed = Math.max(26, w / 34), wide = reed * 5;
+  for (let x = 0; x < w; x += reed) {
+    const from = Math.min(Math.max(x + reed / 2 - wide / 2, 0), w - wide);
+    g.drawImage(light, from, 0, wide, h, x, 0, reed + 1, h);
+    const edge = g.createLinearGradient(x, 0, x + reed, 0);
+    edge.addColorStop(0, "#ffffff2e");
+    edge.addColorStop(.25, "#ffffff00");
+    edge.addColorStop(1, "#050a2038");
+    g.fillStyle = edge;
+    g.fillRect(x, 0, reed, h);
+  }
+}
+new ResizeObserver(entries => entries.forEach(e => glass(e.target))).observe(document.querySelector(".glass"));
 
 // The IRCTC concept never pretends to book anything.
 const ask = $("mini-q"), buttons = $("mini-btns"), first = buttons.innerHTML;
