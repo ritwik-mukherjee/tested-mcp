@@ -3,6 +3,8 @@
 Can an AI agent safely use a web app that has no official API? This project turns captured browser
 traffic into an MCP server, then measures the answer.
 
+**[See the website and try the approval demo](https://ritwik-mukherjee.github.io/tested-mcp/)**
+
 1. **Ingest** a `.har` capture into a typed `spec.json`.
 2. **Serve** it as MCP tools. Reads are open. Writes only preview until a person approves them.
 3. **Evaluate** an agent on real tasks, against an ungated client and a browser agent.
