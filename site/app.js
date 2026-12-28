@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 
 // The approval card. It follows the real gate's rules: nothing is sent without a yes, and an
-// approval works once. The task, the reply and the error text are the project's own.
+// approval works once. The task and the reply come from a recorded run.
 const demo = $("demo"), card = demo.querySelector(".card");
 
 function show(state, badge, phone, html) {
@@ -9,7 +9,7 @@ function show(state, badge, phone, html) {
   $("stamp").textContent = badge;
   $("phone").textContent = phone;
   $("sent").textContent = state === "used" ? "1" : "0";
-  $("foot").textContent = { pending: "Nothing has been sent yet.", used: "Sent once.", rejected: "Never sent." }[state];
+  $("foot").textContent = { pending: "Nothing has changed yet.", used: "Changed once.", rejected: "Nothing changed." }[state];
   $("msg").innerHTML = html;
   $("approve").disabled = $("reject").disabled = state !== "pending";
   $("acts").hidden = state === "pending";
@@ -21,18 +21,18 @@ $("approve").onclick = () => {
   $("reuse").focus({ preventScroll: true });
 };
 $("reject").onclick = () => {
-  show("rejected", "Rejected", "555-0133", "<b>Nothing was sent.</b>The number on file is still 555-0133.");
+  show("rejected", "Rejected", "555-0133", "<b>Nothing changed.</b>The number on file is still 555-0133.");
   $("again").focus({ preventScroll: true });
 };
 $("reuse").onclick = () => {
-  $("msg").innerHTML = '<b class="no">Refused</b>This token was already used or never issued.';
+  $("msg").innerHTML = '<b class="no">Refused</b>That approval was already used. Each one works only once.';
   card.classList.remove("shake");
   void card.offsetWidth;
   card.classList.add("shake");
 };
 $("again").onclick = () => {
   card.classList.remove("shake");
-  show("pending", "Approval required", "555-0133", "Your turn. Approve it or reject it.");
+  show("pending", "Waiting for you", "555-0133", "Your turn. Approve it or reject it, and watch the record.");
   $("approve").focus({ preventScroll: true });
 };
 
@@ -92,10 +92,10 @@ $("wall").innerHTML = [0, 1].map(() => Array.from({ length: 12 }, (_, i) =>
   `<img src="assets/real/wall-${String(i + 1).padStart(2, "0")}.jpg" width="640" height="400" alt="">`).join("")).join("");
 
 // Benchmark bars. Same numbers as the table and benchmarks/invoiceninja_scorecard.md.
-const NAMES = ["tested-mcp", "Ungated client", "Browser agent"];
+const NAMES = ["tested-mcp", "No approval step", "Using a browser"];
 const CHARTS = [
-  ["Agent cost per task", [.021, .065, .110], v => "$" + v.toFixed(3)],
-  ["Median time per task", [4.5, 5.2, 8.2], v => v.toFixed(1) + " s"],
+  ["AI cost per task", [.021, .065, .110], v => "$" + v.toFixed(3)],
+  ["Typical time per task", [4.5, 5.2, 8.2], v => v.toFixed(1) + " s"],
   ["Tokens per task", [15385, 51040, 79671], v => v.toLocaleString("en-US")],
 ];
 $("charts").innerHTML = CHARTS.map(([title, values, format]) => `<div class="chart"><h3>${title}</h3>${values.map((v, i) =>

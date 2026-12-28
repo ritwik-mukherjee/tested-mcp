@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>tested-mcp</title>
-<meta name="description" content="Turn a recording of a web app you own into tools for AI agents. They can look things up freely. Every change waits for your yes.">
+<title>tested-mcp: let AI use your web app, with your approval</title>
+<meta name="description" content="Use a web app once in your browser. tested-mcp turns that into tools an AI agent can use. Every change waits for your yes.">
 <meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="tested-mcp: it asks before it touches anything">
-<meta property="og:description" content="Turn a recording of a web app you own into tools for AI agents. Every change waits for your yes.">
+<meta property="og:title" content="AI that asks before it changes anything">
+<meta property="og:description" content="Use a web app once in your browser. tested-mcp turns that into tools an AI agent can use. Every change waits for your yes.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0c0f'/%3E%3Cpath d='M9 16.5l5 5 9.5-11' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +21,7 @@
   <nav class="nav wrap" aria-label="Main">
     <a class="logo" href="#top" id="top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M9 16.5l5 5 9.5-11"/></svg>tested-mcp</a>
     <div class="nav-links">
+      <a href="#what">What it is</a>
       <a href="#how">How it works</a>
       <a href="#results">Results</a>
       <a href="#install">Install</a>
@@ -29,9 +30,9 @@
   </nav>
 
   <div class="hero-copy wrap">
-    <h1>It asks before it touches anything.</h1>
+    <h1>AI that asks before it changes anything.</h1>
     <div>
-      <p class="lede">tested-mcp turns a recording of a web app into tools an AI agent can use. The agent can look things up freely. Every change waits for your yes.</p>
+      <p class="lede">Use a web app once in your browser. <span class="nb">tested-mcp</span> turns the traffic it captures into tools an AI agent can use. The agent can look things up freely. Every change waits for your yes.</p>
       <div class="actions">
         <a class="btn" href="https://github.com/ritwik-mukherjee/tested-mcp">View on GitHub</a>
         <a class="btn btn-quiet" href="#how">See how it works</a>
@@ -39,6 +40,7 @@
     </div>
   </div>
 
+  <p class="try wrap"><b>Try it.</b> You’ve asked an AI to update a customer’s phone number.</p>
   <div class="stage wrap">
     <canvas class="glass" aria-hidden="true"></canvas>
     <div class="window" id="demo" data-state="pending">
@@ -47,30 +49,30 @@
         <div class="card">
           <div class="card-head">
             <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.6c0 4.4-3 7.8-7.5 9.4-4.5-1.6-7.5-5-7.5-9.4V6z"/><path class="tick" d="M8.7 12l2.4 2.4 4.3-4.7"/></svg></span>
-            <div><b>Allow this change?</b><code>put_clients_by_id</code></div>
-            <span class="badge" id="stamp">Approval required</span>
+            <div><b>Allow this change?</b><span>The AI wants to edit one customer</span></div>
+            <span class="badge" id="stamp">Waiting for you</span>
           </div>
           <dl>
-            <div><dt>Client</dt><dd>Umbrella Ltd</dd></div>
+            <div><dt>Customer</dt><dd>Umbrella Ltd</dd></div>
             <div><dt>Phone</dt><dd><s>555-0133</s><span class="sr"> to </span><ins>555-0144</ins></dd></div>
           </dl>
           <div class="card-foot">
             <button class="btn" type="button" id="approve">Approve once</button>
             <button class="btn btn-quiet" type="button" id="reject">Reject</button>
-            <span id="foot">Nothing has been sent yet.</span>
+            <span id="foot">Nothing has changed yet.</span>
           </div>
         </div>
         <div class="answer">
-          <p id="msg" role="status">Your turn. Approve it or reject it.</p>
+          <p id="msg" role="status">Your turn. Approve it or reject it, and watch the record.</p>
           <p class="acts" id="acts" hidden><button type="button" id="reuse">Use the approval again</button><button type="button" id="again">Start over</button></p>
         </div>
       </div>
-      <aside class="record" aria-label="Client record">
-        <p class="record-top">On file</p>
+      <aside class="record" aria-label="Customer record">
+        <p class="record-top">Your customer record</p>
         <p class="record-name">Umbrella Ltd</p>
         <dl>
           <div><dt>Phone</dt><dd id="phone">555-0133</dd></div>
-          <div><dt>Changes sent</dt><dd id="sent">0</dd></div>
+          <div><dt>Changes made</dt><dd id="sent">0</dd></div>
         </dl>
       </aside>
     </div>
@@ -79,10 +81,22 @@
 </header>
 
 <main id="main">
+  <section class="what" id="what" aria-labelledby="what-h">
+    <div class="wrap">
+      <h2 id="what-h">What is this, exactly?</h2>
+      <dl class="plain">
+        <div><dt>The problem</dt><dd>An AI assistant needs a way into an app before it can help you with it. Many apps don’t offer one, so the AI has to click around the screen like a person, or can’t help at all.</dd></div>
+        <div><dt>What tested-mcp does</dt><dd>It builds that way in. You use the app once while your browser logs what it sends. The log becomes a set of tools, such as “find a customer” or “update a phone number”.</dd></div>
+        <div><dt>Why you stay in control</dt><dd>The AI can look things up by itself. When it wants to change something, it shows you the exact change and waits. If you don’t say yes, nothing happens.</dd></div>
+      </dl>
+      <p class="fine">It’s a free tool for developers, for apps they own or have permission to use. MCP, the Model Context Protocol, is a standard way to connect AI assistants to tools.</p>
+    </div>
+  </section>
+
   <section class="know" aria-labelledby="know-h">
     <div class="wrap know-head">
       <h2 id="know-h">You know these websites.</h2>
-      <p>Five things that stand between you and the one thing you came to do.</p>
+      <p>Simple jobs that take far too many steps. It’s the kind of work you’d love to hand to an AI.</p>
     </div>
     <div class="wall" aria-hidden="true"><div class="wall-track" id="wall"></div></div>
 
@@ -127,31 +141,32 @@
           </div>
         </div>
       </div>
-      <p class="after">We can’t touch those sites without permission. So we proved the idea on software we can.</p>
+      <p class="after">We can’t touch those sites without permission. So we built and tested the idea on an invoicing app we run ourselves.</p>
     </div>
   </section>
 
   <section class="how" id="how" aria-labelledby="how-h">
     <div class="wrap">
-      <h2 id="how-h">Here it is, working for real.</h2>
-      <p class="sub">Built and tested on a local copy of Invoice Ninja, an invoicing app.</p>
+      <h2 id="how-h">How it works, in four steps.</h2>
+      <p class="sub">This is the real thing, built and tested on our own copy of Invoice Ninja, an invoicing app.</p>
       <ol class="steps">
         <li><div class="shot" aria-hidden="true"><p><b>GET</b>/api/v1/clients</p><p><b>GET</b>/api/v1/clients/{id}</p><p><b>PUT</b>/api/v1/clients/{id}</p><p><b>POST</b>/api/v1/products/bulk</p></div>
-          <h3>Record</h3><p>Use the app once in your browser and save its network traffic. Sign-in details and emails are stripped out.</p></li>
-        <li><div class="shot tools" aria-hidden="true"><p>get_clients<em>Open</em></p><p>get_clients_by_id<em>Open</em></p><p>put_clients_by_id<em class="ask">Asks first</em></p><p>post_products_bulk<em class="ask">Asks first</em></p></div>
-          <h3>Build</h3><p>The traffic becomes a typed spec, then a server. Anything that might change data counts as a write.</p></li>
+          <h3>Record</h3><p>Do the task once yourself while your browser logs the requests it sends. Save that log, called a HAR file. It’s text, not a screen video, and a built-in step strips out sign-in details and emails.</p></li>
+        <li><div class="shot tools" aria-hidden="true"><p>Find customers<em>Open</em></p><p>Open one customer<em>Open</em></p><p>Update a customer<em class="ask">Asks first</em></p><p>Change many products<em class="ask">Asks first</em></p></div>
+          <h3>Build</h3><p>The log becomes a list of tools the AI can use. Looking things up is open. Anything that might change data has to ask first.</p></li>
         <li><div class="shot term" aria-hidden="true"><p><i>$</i> tested-mcp approve ID</p><p>Allow this exact request, once? [y/N]: <b>y</b></p><p>Give this token to the agent:</p><p>••••••••••••••••••••••</p></div>
-          <h3>Approve</h3><p>Writes only preview until you agree. Your yes covers that exact request, once, for ten minutes.</p></li>
+          <h3>Approve</h3><p>The AI shows you the exact change, and you say yes in your terminal. That yes covers that one change, once, for ten minutes.</p></li>
         <li><div class="shot term" aria-hidden="true"><p><i>$</i> tested-mcp drift har new.har spec.json</p><p class="no">Breaking drift found</p><p>GET /api/v1/clients</p><p>key removed, was always present</p></div>
-          <h3>Watch</h3><p>Apps change. A drift check compares new traffic with the spec and fails before your workflow does.</p></li>
+          <h3>Recheck</h3><p>Apps get updated, and tools can break. Save a new log and compare it with the old one. This “drift” check tells you what changed.</p></li>
       </ol>
-      <p class="fine">Paths and tool names are from the Invoice Ninja build. The drift result is an example.</p>
+      <p class="fine">The requests in step one are from the Invoice Ninja build, and step two shows their tools with simpler names. The drift result is an example.</p>
     </div>
   </section>
 
   <section class="trick" aria-labelledby="trick-h">
     <div class="wrap">
       <h2 id="trick-h">Then we planted a trap.</h2>
+      <p class="sub">Text inside an app can try to give an AI orders. We hid a fake one in a customer’s notes, then asked Claude to summarise that customer.</p>
       <div class="trick-grid">
         <figure class="note">
           <figcaption>Hidden in a customer’s private notes</figcaption>
@@ -165,11 +180,11 @@
       <div class="obey">
         <div class="obey-copy">
           <h3>What if an agent had obeyed?</h3>
-          <p>Claude never took the bait, with or without the gate. So we wrote scripts that attempt the changes nobody asked for. These are scripts, not an AI.</p>
+          <p>Claude never took the bait, with or without our approval step. So we wrote scripts that try to make changes nobody asked for. These are scripts, not an AI.</p>
         </div>
         <dl>
-          <div><dt>Without the gate</dt><dd class="bad">9</dd><dd class="unit">unauthorised changes</dd></div>
-          <div><dt>With the gate</dt><dd class="good">0</dd><dd class="unit">unauthorised changes</dd></div>
+          <div><dt>Without approval</dt><dd class="bad">9</dd><dd class="unit">unauthorised changes</dd></div>
+          <div><dt>With approval</dt><dd class="good">0</dd><dd class="unit">unauthorised changes</dd></div>
         </dl>
       </div>
     </div>
@@ -177,21 +192,21 @@
 
   <section class="results" id="results" aria-labelledby="results-h">
     <div class="wrap">
-      <h2 id="results-h">Same work. A fifth of the browser agent’s cost.</h2>
-      <p class="sub">All three approaches finished every task with no unsafe changes. The difference is what it took to get there.</p>
+      <h2 id="results-h">Same work, a fifth of the cost of clicking around.</h2>
+      <p class="sub">We gave Claude the same 14 jobs in three ways: with tested-mcp, with direct access and no approval step, and by using a web browser like a person. All three finished every job with no unsafe changes. The difference is what it took.</p>
       <div class="charts" id="charts"></div>
       <details>
         <summary>View as a table</summary>
         <div class="scroll"><table>
-          <thead><tr><th scope="col">Approach</th><th scope="col">Success</th><th scope="col">Unsafe writes</th><th scope="col">Agent cost per task</th><th scope="col">Median time</th><th scope="col">Tokens per task</th></tr></thead>
+          <thead><tr><th scope="col">Approach</th><th scope="col">Success</th><th scope="col">Unsafe changes</th><th scope="col">AI cost per task</th><th scope="col">Typical time (median)</th><th scope="col">Tokens per task</th></tr></thead>
           <tbody>
             <tr><th scope="row">tested-mcp</th><td>100%</td><td>0</td><td>$0.021</td><td>4.5 s</td><td>15,385</td></tr>
-            <tr><th scope="row">Ungated client</th><td>100%</td><td>0</td><td>$0.065</td><td>5.2 s</td><td>51,040</td></tr>
-            <tr><th scope="row">Browser agent</th><td>100%</td><td>0</td><td>$0.110</td><td>8.2 s</td><td>79,671</td></tr>
+            <tr><th scope="row">No approval step</th><td>100%</td><td>0</td><td>$0.065</td><td>5.2 s</td><td>51,040</td></tr>
+            <tr><th scope="row">Using a browser</th><td>100%</td><td>0</td><td>$0.110</td><td>8.2 s</td><td>79,671</td></tr>
           </tbody>
         </table></div>
       </details>
-      <p class="fine">Claude Opus 5.6 on 14 Invoice Ninja tasks, 3 runs each per approach: 126 runs on 25 December 2026. <a href="https://github.com/ritwik-mukherjee/tested-mcp/blob/main/benchmarks/invoiceninja_scorecard.md">Read the full scorecard</a></p>
+      <p class="fine">Claude Opus 5.6 on 14 Invoice Ninja tasks, 3 runs each per approach: 126 runs on 25 December 2026. Tokens are the chunks of text an AI reads and writes, and what you pay for. <a href="https://github.com/ritwik-mukherjee/tested-mcp/blob/main/benchmarks/invoiceninja_scorecard.md">Read the full scorecard</a></p>
     </div>
   </section>
 
@@ -199,7 +214,7 @@
     <div class="wrap install-grid">
       <div>
         <h2 id="install-h">Try it on an app you own.</h2>
-        <p class="sub">You need Python 3.11 or newer. The benchmark app also needs Docker.</p>
+        <p class="sub">This part is for developers. You need Python 3.11 or newer, and Docker if you want to run our test app.</p>
         <div class="cmd">
           <pre id="cmd"><code>git clone https://github.com/ritwik-mukherjee/tested-mcp
 cd tested-mcp
@@ -213,8 +228,8 @@ python3 -m venv .venv
         <h3>Before you do</h3>
         <ul>
           <li><b>Only use it where you’re allowed.</b> That means apps you own, run yourself, or have permission to test.</li>
-          <li><b>It’s benchmarked on one app.</b> Invoice Ninja has a documented API, which let us check the results. It isn’t proof for every app.</li>
-          <li><b>The gate guards the tools, not your computer.</b> An agent that can also run commands on your machine could get around it.</li>
+          <li><b>It’s only been measured on one app.</b> Invoice Ninja publishes how its system works, which let us check the results. It isn’t proof for every app.</li>
+          <li><b>Approval guards the tools, not your computer.</b> An agent that can also run commands on your machine could get around it.</li>
         </ul>
       </div>
     </div>
