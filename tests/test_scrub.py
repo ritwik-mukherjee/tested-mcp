@@ -4,6 +4,7 @@ from harlib import entry, har
 
 from tested_mcp.har_ingest.parser import build_spec
 from tested_mcp.har_ingest.scrub import scrub_har
+from tested_mcp.har_ingest.secrets import redact
 
 U = "http://app.local/api/login?api_key=qs-secret&page=2"
 
@@ -80,3 +81,15 @@ def test_entries_that_are_not_api_calls_are_dropped():
     h = har(entry("GET", "http://app.local/api/a", resp={}),
             entry("GET", "http://app.local/main.js", mime="text/javascript", resp="x"))
     assert len(scrub_har(h)["log"]["entries"]) == 1
+
+
+def test_mongo_style_record_ids_are_not_mistaken_for_secrets():
+    """Ghost and others use 24-digit hex ids that start with a timestamp. Hiding them would leave an
+    agent with no way to name a record."""
+    record = "6b335531a8d16a000125a6dd"
+    assert redact({"id": record}) == {"id": record}
+    assert redact({"api_key": record}) == {"api_key": "[redacted]"}
+    for secret in ("f" * 12 + "1" * 12, record + "ab12", record.upper()):
+        assert redact({"id": secret}) == {"id": "[redacted]"}
+    clean = scrub_har(har(entry("GET", f"http://a.local/api/posts/{record}/", resp={"id": record})))
+    assert clean["log"]["entries"][0]["request"]["url"].endswith(f"/{record}/")

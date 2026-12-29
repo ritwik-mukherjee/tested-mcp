@@ -59,11 +59,30 @@ def _for_agent(schema: JsonSchema, depth: int = 0) -> JsonSchema:
 
 
 def _pick(schema: JsonSchema, names: list[str] | None, tool: str) -> JsonSchema:
+    """Keep only these fields. "posts.title" picks a field inside an object or a list of them."""
     if names is None:
         return schema
-    if unknown := set(names) - set(schema.get("properties", {})):
+    known = schema.get("properties", {})
+    if unknown := {n for n in names if n.split(".")[0] not in known}:
         raise ValueError(f"{tool}: the spec has no fields {sorted(unknown)}")
-    return {**schema, "properties": {n: schema["properties"][n] for n in names}}
+    picked = {}
+    for name in dict.fromkeys(n.split(".")[0] for n in names):
+        inner = [n.split(".", 1)[1] for n in names if n.startswith(f"{name}.")]
+        field = known[name]
+        if inner:
+            fields = field.get("items", field)
+            if lost := {i for i in inner if i.split(".")[0] not in fields.get("properties", {})}:
+                raise ValueError(f"{tool}: the spec has no fields "
+                                 f"{sorted(f'{name}.{i}' for i in lost)}")
+            chosen = _pick(fields, inner, tool)
+            field = {**field, "items": chosen} if "items" in field else chosen
+        picked[name] = field
+    return {**schema, "properties": picked}
+
+
+def _body_type(ep: EndpointSpec) -> type:
+    """Most apps send an object. Some send a list, such as a JSON Patch."""
+    return list if (ep.request_schema or {}).get("type") == "array" else dict
 
 
 def _tool(ep: EndpointSpec, cfg: ToolConfig) -> types.Tool:
@@ -72,9 +91,13 @@ def _tool(ep: EndpointSpec, cfg: ToolConfig) -> types.Tool:
         props["query"] = {**_pick(_for_agent(ep.query_schema), cfg.query, ep.name),
                           "description": "Optional URL parameters."}
     if ep.request_schema:
-        note = "Omitted fields keep their current value." if ep.method in ("PUT", "PATCH") else ""
+        note = "Fields to send."
+        if _body_type(ep) is list:
+            note = "The list to send."
+        elif ep.method in ("PUT", "PATCH") and ep.path.rstrip("/").endswith("}"):
+            note += " Omitted fields keep their current value."
         props["body"] = {**_pick(_for_agent(ep.request_schema), cfg.body, ep.name),
-                         "description": f"Fields to send. {note}".strip()}
+                         "description": note}
     lines = [cfg.description or f"{ep.method} {ep.path}."]
     if ep.kind == "write":
         lines.append("Changes data. By default this only previews the request. To run it, call "
@@ -123,9 +146,9 @@ def build_server(spec: AppSpec, client: AppClient, approvals: ApprovalStore, *,
         if missing := set(schema["required"]) - set(args):
             raise invalid(f"Missing arguments: {', '.join(sorted(missing))}")
         query, body = args.get("query"), args.get("body")
-        for key, value in (("query", query), ("body", body)):
-            if value is not None and not isinstance(value, dict):
-                raise invalid(f"{key} must be an object")
+        for key, value, kind in (("query", query, dict), ("body", body, _body_type(ep))):
+            if value is not None and not isinstance(value, kind):
+                raise invalid(f"{key} must be {'a list' if kind is list else 'an object'}")
         request = client.prepare(ep, args, query, body)
         if ep.kind == "read":
             return await client.send(request)
@@ -140,7 +163,7 @@ def build_server(spec: AppSpec, client: AppClient, approvals: ApprovalStore, *,
                    "next_step": "Nothing has changed yet. If the user wants this, call again "
                                 "with dry_run=false."}
             known = set((ep.request_schema or {}).get("properties", {}))
-            if unseen := sorted(set(body or {}) - known):
+            if unseen := sorted(set(body or {}) - known) if _body_type(ep) is dict else []:
                 out["warnings"] = [f"The app was never seen sending: {', '.join(unseen)}"]
             return out
         await _authorize(request.fingerprint, preview, args.get("approval_token"), label)

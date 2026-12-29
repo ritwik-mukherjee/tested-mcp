@@ -7,8 +7,10 @@ _SENSITIVE = re.compile(
     re.IGNORECASE,
 )
 # Access keys often have harmless-looking names, so long random strings count too. UUIDs don't:
-# their hyphens keep each part under the length limit.
-RANDOM = re.compile(r"(?<![A-Za-z0-9])(?=[A-Za-z]*\d)(?=\d*[A-Za-z])[A-Za-z0-9]{20,}")
+# their hyphens keep each part under the length limit. Nor do MongoDB-style ids, which agents need to
+# name records: 24 lowercase hex digits starting with a timestamp from 2004 to 2038.
+_RECORD_ID = r"(?![4-7][0-9a-f]{23}(?![A-Za-z0-9]))"
+RANDOM = re.compile(rf"(?<![A-Za-z0-9]){_RECORD_ID}(?=[A-Za-z]*\d)(?=\d*[A-Za-z])[A-Za-z0-9]{{20,}}")
 
 
 def is_sensitive(name: str) -> bool:

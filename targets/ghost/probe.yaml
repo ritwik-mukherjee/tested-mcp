@@ -1,0 +1,11 @@
+# The only requests `tested-mcp drift probe` may send. All are GETs, with the parameters the real
+# app uses, because `include` and `formats` change which fields come back.
+- {tool: get_ghost_admin_site}
+- {tool: get_ghost_admin_config}
+- {tool: get_ghost_admin_users_me, query: {include: roles}}
+- {tool: get_ghost_admin_posts, query: {filter: "status:draft", order: updated_at desc, limit: 30}}
+- tool: get_ghost_admin_posts_by_id
+  id_from: get_ghost_admin_posts
+  query: {formats: "mobiledoc,lexical", include: "tags,authors,authors.roles,email,tiers,newsletter,count.clicks,post_revisions,post_revisions.author"}
+- {tool: get_ghost_admin_tags, query: {limit: 100, order: name asc, include: count.posts, filter: "visibility:public"}}
+- {tool: get_ghost_admin_members, query: {limit: 1}}

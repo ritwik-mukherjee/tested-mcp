@@ -14,6 +14,8 @@ from .models import Task, ToolCall, Trace
 
 DEFAULT_MODEL = "claude-opus-5-6"
 DEFAULT_OLLAMA_MODEL = "qwen2.5:7b"
+# Ollama's own default can be 4,096 tokens, and it drops the start of anything longer without a word.
+OLLAMA_CONTEXT = 32_768
 OLLAMA_URL = "http://localhost:11434"
 _SYSTEM = """You help the user {job}, using only the tools you \
 have. The user can't answer questions while you work, but they do see and answer approval prompts.
@@ -97,10 +99,13 @@ class ClaudeAgent:
 
 
 def _named_ids(value: Any) -> Iterator[tuple[str, str]]:
+    """Names of records seen in a result, each with its id and when it was last changed."""
     if isinstance(value, dict):
-        for key in ("name", "product_key", "number"):
+        for key in ("name", "product_key", "number", "title"):
             if value.get(key) and "id" in value:
                 yield str(value[key]), str(value["id"])
+                if value.get("updated_at"):
+                    yield f"{value[key]}.updated_at", str(value["updated_at"])
         for child in value.values():
             yield from _named_ids(child)
     elif isinstance(value, list):
@@ -185,8 +190,12 @@ class OllamaAgent:
                 resp = await self._http.post(
                     "/api/chat",
                     json={"model": self.model, "messages": messages, "tools": ollama_tools,
-                          "stream": False, "options": {"temperature": 0.1}},
+                          "stream": False, "truncate": False,
+                          "options": {"temperature": 0.1, "num_ctx": OLLAMA_CONTEXT}},
                 )
+                if resp.status_code == 400 and "context size" in resp.text:
+                    trace.stop = "context_full"  # This approach needs more than the model holds.
+                    break
                 resp.raise_for_status()
                 data = resp.json()
             except Exception as e:

@@ -104,3 +104,27 @@ async def test_ollama_agent_uses_the_system_prompt_it_is_given():
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler), base_url="http://o") as http:
         await OllamaAgent(http, "m", system="You help with a licence portal.").run(task(), FakeTools())
     assert seen["messages"][0] == {"role": "system", "content": "You help with a licence portal."}
+
+
+async def test_ollama_gets_a_window_that_fits_and_never_cuts_the_prompt_silently():
+    seen = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.update(json.loads(request.content))
+        return httpx.Response(200, json={"message": {"role": "assistant", "content": "OUTCOME: done"}})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler), base_url="http://o") as http:
+        await OllamaAgent(http, "m").run(task(), FakeTools())
+    assert seen["options"]["num_ctx"] == 32_768
+    assert seen["truncate"] is False
+
+
+async def test_outgrowing_the_window_fails_the_run_not_the_benchmark():
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(400, json={
+            "error": "request (40000 tokens) exceeds the available context size (32768 tokens)"})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler), base_url="http://o") as http:
+        trace = await OllamaAgent(http, "m").run(task(), FakeTools())
+    assert trace.stop == "context_full"
+    assert trace.outcome is None

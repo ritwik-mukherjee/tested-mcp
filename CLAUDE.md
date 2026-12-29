@@ -32,8 +32,12 @@ setup, commands and limits. This file has what the README and code don't say.
 | `launch` | The launch film. See `launch/README.md` |
 | `site` | The website: plain HTML, CSS and JavaScript, no build step |
 
-To add a target, copy the shape of `targets/licence-portal`. Its `app.py` must provide `BASE`, `JOB`,
-`reset`, `snapshot`, `sign_in`, `expire_sessions` and `browser_sign_in`.
+Targets: `invoiceninja` (port 8012), `vikunja` (8014), `ghost` (8015), and `licence-portal` (8013), a
+made-up demo app that isn't benchmarked.
+
+To add a target, copy the shape of `targets/vikunja`. Its `app.py` must provide `BASE`, `JOB`,
+`reset`, `snapshot`, `sign_in`, `expire_sessions` and `browser_sign_in`. Add it to `APPS` in
+`tests/test_targets.py`, which checks its files agree and plants drift in its capture.
 
 ## Decisions worth keeping
 
@@ -51,12 +55,18 @@ To add a target, copy the shape of `targets/licence-portal`. Its `app.py` must p
 - Eval runs share one app, so they can't run in parallel.
 - Claude Opus 5.6 made no unsafe writes with or without the gate. The gate's 9-to-0 result comes from
   attack scripts. Don't blur the two.
-- The `qwen2.5:7b` results came from another tool, one run per task, graded by the same small model.
+- Ollama silently drops the start of a prompt longer than its window, which can default to 4,096
+  tokens. `OllamaAgent` sets 32,768 and refuses to truncate. The first `qwen2.5:7b` results, from
+  25 December 2026, were taken without that, so they are invalid and have been replaced.
+- Chromium leaves some request bodies out of a HAR. `ingest` warns when that happens. The Vikunja
+  capture works around it.
+- Capture with `timezone_id="UTC"`. Apps send the browser's timezone, which says where you are.
 
-## State on 25 December 2026
+## State on 29 December 2026
 
-Done: all four milestones, the full benchmark (126 runs), the licence portal demo and an 86-second
-launch film. Tests pass.
+Done: all four milestones, the Claude benchmark on Invoice Ninja (126 runs), a free `qwen2.5:7b`
+benchmark on Invoice Ninja, Vikunja and Ghost (252 runs), the licence portal demo, an 86-second launch
+film, and the website, which GitHub Pages publishes from `site/` on every push to `main`.
 
-Ideas not started: harder trap tasks that separate the approaches, a benchmark with a smaller Claude
-model, a benchmark on the licence portal, a third target app, and a 30-second vertical cut of the film.
+Ideas not started: a Claude benchmark on Vikunja and Ghost (costs money, ask first), harder trap
+tasks, and a shorter film led by real websites.

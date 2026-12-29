@@ -1,0 +1,25 @@
+# Local Ghost, a publishing app. One container with SQLite, which Ghost allows in development mode.
+name: tested-mcp-ghost
+services:
+  app:
+    image: ghost:6.85.2
+    environment:
+      NODE_ENV: development
+      url: http://localhost:8015
+      database__client: sqlite3
+      database__connection__filename: /var/lib/ghost/content/data/ghost.db
+      database__useNullAsDefault: "true"
+      # New devices otherwise need an emailed code, and this copy sends no email.
+      security__staffDeviceVerification: "false"
+      privacy__useUpdateCheck: "false"
+      privacy__useGravatar: "false"
+      privacy__useRpcPing: "false"
+    ports: ["127.0.0.1:8015:2368"]
+    volumes: [content:/var/lib/ghost/content]
+    healthcheck:
+      test: ["CMD", "node", "-e",
+             "fetch('http://127.0.0.1:2368/ghost/api/admin/site/',{redirect:'manual'}).then(r=>process.exit(r.status<500?0:1),()=>process.exit(1))"]
+      interval: 5s
+      retries: 30
+volumes:
+  content:

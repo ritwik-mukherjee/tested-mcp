@@ -174,3 +174,16 @@ def test_markdown_shortens_long_harmless_lists_but_never_breaking_ones():
     assert "more in drift_report.json" in added and added.count("key added") == 20
     old = build_spec(capture({**ITEM, **many}), name="a")
     assert to_markdown(diff_har(old, capture())).count("key removed") == 100
+
+
+@pytest.mark.parametrize("wrap", [
+    lambda rows: {"data": rows}, lambda rows: {"$schema": "s", "items": rows, "total": 1},
+    lambda rows: {"posts": rows, "meta": {}}, lambda rows: rows])
+async def test_probe_finds_the_first_record_whatever_the_list_is_called(wrap):
+    spec = build_spec(har(entry("GET", f"{U}/items", resp=wrap([ITEM])),
+                          entry("GET", f"{U}/items/1", resp=ITEM)), name="a")
+    c = AppClient(spec, Session(), transport=httpx.MockTransport(lambda r: httpx.Response(
+        200, json=ITEM if r.url.path != "/api/items" else wrap([ITEM]))))
+    r = await probe(spec, c, [Probe(tool="get_items"),
+                              Probe(tool="get_items_by_id", id_from="get_items")])
+    assert (r.exit_code, r.checked) == (0, 2)

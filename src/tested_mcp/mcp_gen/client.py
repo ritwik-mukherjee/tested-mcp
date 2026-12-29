@@ -127,7 +127,8 @@ class AppClient:
         content = None
         if body is not None:
             is_form = ep.request_content_type == FORM
-            headers["content-type"] = FORM if is_form else "application/json"
+            # Some apps tell formats apart by type, such as application/json-patch+json.
+            headers["content-type"] = ep.request_content_type or "application/json"
             content = (urlencode(body, doseq=True) if is_form else json.dumps(body)).encode()
         return PreparedRequest(f"{ep.method} {ep.path}", ep.method, url, headers, body, content)
 

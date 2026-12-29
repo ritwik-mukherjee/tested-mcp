@@ -10,7 +10,7 @@ import yaml
 from .drift.detector import DriftReport, Probe, diff_har, probe
 from .drift.report import to_markdown, write_report
 from .har_ingest.models import AppSpec
-from .har_ingest.parser import build_spec
+from .har_ingest.parser import build_spec, lost_bodies
 from .har_ingest.scrub import scrub_har
 from .mcp_gen.client import AppClient, Session
 from .mcp_gen.safety import ApprovalError, ApprovalStore
@@ -50,7 +50,8 @@ def ingest(
     """Build spec.json from a HAR capture."""
     try:
         kinds = json.loads(overrides.read_text()) if overrides else None
-        spec = build_spec(_load_har(har), name=name, base_url=base_url, overrides=kinds)
+        capture = _load_har(har)
+        spec = build_spec(capture, name=name, base_url=base_url, overrides=kinds)
     except ValueError as e:
         raise _fail(str(e)) from None
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -58,6 +59,9 @@ def ingest(
     writes = sum(e.kind == "write" for e in spec.endpoints)
     typer.echo(f"{out}: {len(spec.endpoints) - writes} read, {writes} write endpoints "
                f"from {spec.base_url}")
+    if lost := lost_bodies(capture):
+        typer.echo("Warning: the capture is missing what was sent to these endpoints, so their "
+                   f"tools can't be filled in: {', '.join(lost)}", err=True)
 
 
 @app.command()
@@ -191,6 +195,9 @@ def eval_(
     try:
         typer.echo(f"Wrote {asyncio.run(main())}")
     except AgentUnavailable as e:
+        if agent == "ollama":
+            raise _fail(f"Can't use Ollama ({e}). Check that `ollama serve` is running. Finished "
+                        "runs are kept; continue with --resume.") from None
         raise _fail(f"Can't use Claude ({e}). Sign in with `ant auth login` or set "
                     "ANTHROPIC_API_KEY. Finished runs are kept; continue with --resume.") from None
 

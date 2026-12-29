@@ -1,0 +1,3144 @@
+{
+  "spec_version": 1,
+  "name": "vikunja",
+  "base_url": "http://localhost:8014",
+  "auth": {
+    "header_names": [
+      "authorization"
+    ],
+    "cookie_names": [
+      "vikunja_refresh_token"
+    ]
+  },
+  "static_headers": {},
+  "endpoints": [
+    {
+      "name": "get_info",
+      "method": "GET",
+      "path": "/api/v2/info",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": null,
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "allow_icon_changes": {
+            "type": "boolean"
+          },
+          "auth": {
+            "type": "object",
+            "properties": {
+              "ldap": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ]
+              },
+              "local": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "registration_enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled",
+                  "registration_enabled"
+                ]
+              },
+              "openid_connect": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "providers": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "enabled",
+                  "providers"
+                ]
+              }
+            },
+            "required": [
+              "ldap",
+              "local",
+              "openid_connect"
+            ]
+          },
+          "available_migrators": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "caldav_enabled": {
+            "type": "boolean"
+          },
+          "concurrent_writes": {
+            "type": "boolean"
+          },
+          "demo_mode_enabled": {
+            "type": "boolean"
+          },
+          "email_reminders_enabled": {
+            "type": "boolean"
+          },
+          "enabled_background_providers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "enabled_pro_features": {
+            "type": "array"
+          },
+          "frontend_url": {
+            "type": "string"
+          },
+          "legal": {
+            "type": "object",
+            "properties": {
+              "imprint_url": {
+                "type": "string"
+              },
+              "links": {
+                "type": "array"
+              },
+              "privacy_policy_url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "imprint_url",
+              "links",
+              "privacy_policy_url"
+            ]
+          },
+          "link_sharing_enabled": {
+            "type": "boolean"
+          },
+          "max_file_size": {
+            "type": "string"
+          },
+          "max_items_per_page": {
+            "type": "integer"
+          },
+          "motd": {
+            "type": "string"
+          },
+          "public_teams_enabled": {
+            "type": "boolean"
+          },
+          "task_attachments_enabled": {
+            "type": "boolean"
+          },
+          "task_comments_enabled": {
+            "type": "boolean"
+          },
+          "totp_enabled": {
+            "type": "boolean"
+          },
+          "user_deletion_enabled": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          },
+          "webhooks_enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "$schema",
+          "allow_icon_changes",
+          "auth",
+          "available_migrators",
+          "caldav_enabled",
+          "concurrent_writes",
+          "demo_mode_enabled",
+          "email_reminders_enabled",
+          "enabled_background_providers",
+          "enabled_pro_features",
+          "frontend_url",
+          "legal",
+          "link_sharing_enabled",
+          "max_file_size",
+          "max_items_per_page",
+          "motd",
+          "public_teams_enabled",
+          "task_attachments_enabled",
+          "task_comments_enabled",
+          "totp_enabled",
+          "user_deletion_enabled",
+          "version",
+          "webhooks_enabled"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 11
+    },
+    {
+      "name": "get_labels",
+      "method": "GET",
+      "path": "/api/v2/labels",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "page"
+        ]
+      },
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "created": {
+                  "type": "string"
+                },
+                "created_by": {
+                  "type": "object",
+                  "properties": {
+                    "created": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "updated": {
+                      "type": "string"
+                    },
+                    "username": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "created",
+                    "id",
+                    "name",
+                    "updated",
+                    "username"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                },
+                "hex_color": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "updated": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "created",
+                "created_by",
+                "description",
+                "hex_color",
+                "id",
+                "title",
+                "updated"
+              ]
+            }
+          },
+          "page": {
+            "type": "integer"
+          },
+          "per_page": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "total_pages": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "$schema",
+          "items",
+          "page",
+          "per_page",
+          "total",
+          "total_pages"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 14
+    },
+    {
+      "name": "post_labels",
+      "method": "POST",
+      "path": "/api/v2/labels",
+      "kind": "write",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": null,
+      "request_content_type": "application/json",
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "hex_color": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "hex_color",
+          "title"
+        ]
+      },
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "created": {
+            "type": "string"
+          },
+          "created_by": {
+            "type": "object",
+            "properties": {
+              "created": {
+                "type": "string"
+              },
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "updated": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "created",
+              "id",
+              "name",
+              "updated",
+              "username"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "hex_color": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "created",
+          "created_by",
+          "description",
+          "hex_color",
+          "id",
+          "title",
+          "updated"
+        ]
+      },
+      "status_codes": [
+        201
+      ],
+      "sample_count": 1
+    },
+    {
+      "name": "post_login",
+      "method": "POST",
+      "path": "/api/v2/login",
+      "kind": "write",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": null,
+      "request_content_type": "application/json",
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "long_token": {
+            "type": "boolean"
+          },
+          "password": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "long_token",
+          "password",
+          "username"
+        ]
+      },
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "$schema",
+          "token"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 1
+    },
+    {
+      "name": "get_notifications",
+      "method": "GET",
+      "path": "/api/v2/notifications",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string"
+          },
+          "per_page": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "page",
+          "per_page"
+        ]
+      },
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "per_page": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "total_pages": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "$schema",
+          "items",
+          "page",
+          "per_page",
+          "total",
+          "total_pages"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 12
+    },
+    {
+      "name": "get_projects",
+      "method": "GET",
+      "path": "/api/v2/projects",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": {
+        "type": "object",
+        "properties": {
+          "expand": {
+            "type": "string"
+          },
+          "is_archived": {
+            "type": "string"
+          },
+          "page": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expand",
+          "is_archived",
+          "page"
+        ]
+      },
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "background_blur_hash": {
+                  "type": "string"
+                },
+                "background_information": {
+                  "type": "null"
+                },
+                "created": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "hex_color": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "identifier": {
+                  "type": "string"
+                },
+                "is_archived": {
+                  "type": "boolean"
+                },
+                "is_favorite": {
+                  "type": "boolean"
+                },
+                "is_shared": {
+                  "type": "boolean"
+                },
+                "max_permission": {
+                  "type": "integer"
+                },
+                "owner": {
+                  "type": "object",
+                  "properties": {
+                    "created": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "updated": {
+                      "type": "string"
+                    },
+                    "username": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "created",
+                    "id",
+                    "name",
+                    "updated",
+                    "username"
+                  ]
+                },
+                "parent_project_id": {
+                  "type": "integer"
+                },
+                "position": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "updated": {
+                  "type": "string"
+                },
+                "views": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "bucket_configuration": {
+                        "type": "null"
+                      },
+                      "bucket_configuration_mode": {
+                        "type": "string"
+                      },
+                      "created": {
+                        "type": "string"
+                      },
+                      "default_bucket_id": {
+                        "type": "integer"
+                      },
+                      "done_bucket_id": {
+                        "type": "integer"
+                      },
+                      "filter": {
+                        "type": [
+                          "null",
+                          "object"
+                        ],
+                        "properties": {
+                          "filter": {
+                            "type": "string"
+                          },
+                          "filter_include_nulls": {
+                            "type": "boolean"
+                          },
+                          "order_by": {
+                            "type": "null"
+                          },
+                          "s": {
+                            "type": "string"
+                          },
+                          "sort_by": {
+                            "type": "null"
+                          }
+                        },
+                        "required": [
+                          "filter",
+                          "filter_include_nulls",
+                          "order_by",
+                          "s",
+                          "sort_by"
+                        ]
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "position": {
+                        "type": "integer"
+                      },
+                      "project_id": {
+                        "type": "integer"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "updated": {
+                        "type": "string"
+                      },
+                      "view_kind": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "bucket_configuration",
+                      "bucket_configuration_mode",
+                      "created",
+                      "default_bucket_id",
+                      "done_bucket_id",
+                      "filter",
+                      "id",
+                      "position",
+                      "project_id",
+                      "title",
+                      "updated",
+                      "view_kind"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "background_blur_hash",
+                "background_information",
+                "created",
+                "description",
+                "hex_color",
+                "id",
+                "identifier",
+                "is_archived",
+                "is_favorite",
+                "is_shared",
+                "max_permission",
+                "owner",
+                "parent_project_id",
+                "position",
+                "title",
+                "updated",
+                "views"
+              ]
+            }
+          },
+          "page": {
+            "type": "integer"
+          },
+          "per_page": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "total_pages": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "$schema",
+          "items",
+          "page",
+          "per_page",
+          "total",
+          "total_pages"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 12
+    },
+    {
+      "name": "post_projects",
+      "method": "POST",
+      "path": "/api/v2/projects",
+      "kind": "write",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": null,
+      "request_content_type": "application/json",
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "hex_color": {
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "is_archived": {
+            "type": "boolean"
+          },
+          "is_favorite": {
+            "type": "boolean"
+          },
+          "parent_project_id": {
+            "type": "integer"
+          },
+          "position": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "hex_color",
+          "identifier",
+          "is_archived",
+          "is_favorite",
+          "parent_project_id",
+          "position",
+          "title"
+        ]
+      },
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "background_blur_hash": {
+            "type": "string"
+          },
+          "background_information": {
+            "type": "null"
+          },
+          "created": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "hex_color": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "is_archived": {
+            "type": "boolean"
+          },
+          "is_favorite": {
+            "type": "boolean"
+          },
+          "is_shared": {
+            "type": "boolean"
+          },
+          "max_permission": {
+            "type": "null"
+          },
+          "owner": {
+            "type": "object",
+            "properties": {
+              "created": {
+                "type": "string"
+              },
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "updated": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "created",
+              "id",
+              "name",
+              "updated",
+              "username"
+            ]
+          },
+          "parent_project_id": {
+            "type": "integer"
+          },
+          "position": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "views": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "bucket_configuration": {
+                  "type": "null"
+                },
+                "bucket_configuration_mode": {
+                  "type": "string"
+                },
+                "created": {
+                  "type": "string"
+                },
+                "default_bucket_id": {
+                  "type": "integer"
+                },
+                "done_bucket_id": {
+                  "type": "integer"
+                },
+                "filter": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "properties": {
+                    "filter": {
+                      "type": "string"
+                    },
+                    "filter_include_nulls": {
+                      "type": "boolean"
+                    },
+                    "order_by": {
+                      "type": "null"
+                    },
+                    "s": {
+                      "type": "string"
+                    },
+                    "sort_by": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "filter",
+                    "filter_include_nulls",
+                    "order_by",
+                    "s",
+                    "sort_by"
+                  ]
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "position": {
+                  "type": "integer"
+                },
+                "project_id": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "updated": {
+                  "type": "string"
+                },
+                "view_kind": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bucket_configuration",
+                "bucket_configuration_mode",
+                "created",
+                "default_bucket_id",
+                "done_bucket_id",
+                "filter",
+                "id",
+                "position",
+                "project_id",
+                "title",
+                "updated",
+                "view_kind"
+              ]
+            }
+          }
+        },
+        "required": [
+          "$schema",
+          "background_blur_hash",
+          "background_information",
+          "created",
+          "description",
+          "hex_color",
+          "id",
+          "identifier",
+          "is_archived",
+          "is_favorite",
+          "is_shared",
+          "max_permission",
+          "owner",
+          "parent_project_id",
+          "position",
+          "title",
+          "updated",
+          "views"
+        ]
+      },
+      "status_codes": [
+        201
+      ],
+      "sample_count": 1
+    },
+    {
+      "name": "get_projects_by_id",
+      "method": "GET",
+      "path": "/api/v2/projects/{id}",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [
+        "id"
+      ],
+      "query_schema": null,
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "background_blur_hash": {
+            "type": "string"
+          },
+          "background_information": {
+            "type": "null"
+          },
+          "created": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "hex_color": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "is_archived": {
+            "type": "boolean"
+          },
+          "is_favorite": {
+            "type": "boolean"
+          },
+          "is_shared": {
+            "type": "boolean"
+          },
+          "max_permission": {
+            "type": "integer"
+          },
+          "owner": {
+            "type": "object",
+            "properties": {
+              "created": {
+                "type": "string"
+              },
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "updated": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "created",
+              "id",
+              "name",
+              "updated",
+              "username"
+            ]
+          },
+          "parent_project_id": {
+            "type": "integer"
+          },
+          "position": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "views": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "bucket_configuration": {
+                  "type": "null"
+                },
+                "bucket_configuration_mode": {
+                  "type": "string"
+                },
+                "created": {
+                  "type": "string"
+                },
+                "default_bucket_id": {
+                  "type": "integer"
+                },
+                "done_bucket_id": {
+                  "type": "integer"
+                },
+                "filter": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "properties": {
+                    "filter": {
+                      "type": "string"
+                    },
+                    "filter_include_nulls": {
+                      "type": "boolean"
+                    },
+                    "order_by": {
+                      "type": "null"
+                    },
+                    "s": {
+                      "type": "string"
+                    },
+                    "sort_by": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "filter",
+                    "filter_include_nulls",
+                    "order_by",
+                    "s",
+                    "sort_by"
+                  ]
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "position": {
+                  "type": "integer"
+                },
+                "project_id": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "updated": {
+                  "type": "string"
+                },
+                "view_kind": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bucket_configuration",
+                "bucket_configuration_mode",
+                "created",
+                "default_bucket_id",
+                "done_bucket_id",
+                "filter",
+                "id",
+                "position",
+                "project_id",
+                "title",
+                "updated",
+                "view_kind"
+              ]
+            }
+          }
+        },
+        "required": [
+          "$schema",
+          "background_blur_hash",
+          "background_information",
+          "created",
+          "description",
+          "hex_color",
+          "id",
+          "identifier",
+          "is_archived",
+          "is_favorite",
+          "is_shared",
+          "max_permission",
+          "owner",
+          "parent_project_id",
+          "position",
+          "title",
+          "updated",
+          "views"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 4
+    },
+    {
+      "name": "post_projects_by_id_tasks_bulk",
+      "method": "POST",
+      "path": "/api/v2/projects/{id}/tasks/bulk",
+      "kind": "write",
+      "kind_source": "inferred",
+      "path_params": [
+        "id"
+      ],
+      "query_schema": null,
+      "request_content_type": "application/json",
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "bucket_id": {
+                  "type": "integer"
+                },
+                "cover_image_attachment_id": {
+                  "type": "integer"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "hex_color": {
+                  "type": "string"
+                },
+                "is_favorite": {
+                  "type": "boolean"
+                },
+                "percent_done": {
+                  "type": "integer"
+                },
+                "priority": {
+                  "type": "integer"
+                },
+                "project_id": {
+                  "type": "integer"
+                },
+                "reminders": {
+                  "type": "array"
+                },
+                "repeat_after": {
+                  "type": "integer"
+                },
+                "repeat_mode": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bucket_id",
+                "cover_image_attachment_id",
+                "description",
+                "done",
+                "hex_color",
+                "is_favorite",
+                "percent_done",
+                "priority",
+                "project_id",
+                "reminders",
+                "repeat_after",
+                "repeat_mode",
+                "title"
+              ]
+            }
+          }
+        },
+        "required": [
+          "tasks"
+        ]
+      },
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "assignees": {
+                  "type": "array"
+                },
+                "attachments": {
+                  "type": "null"
+                },
+                "bucket_id": {
+                  "type": "integer"
+                },
+                "cover_image_attachment_id": {
+                  "type": "integer"
+                },
+                "created": {
+                  "type": "string"
+                },
+                "created_by": {
+                  "type": "object",
+                  "properties": {
+                    "created": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "updated": {
+                      "type": "string"
+                    },
+                    "username": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "created",
+                    "id",
+                    "name",
+                    "updated",
+                    "username"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "done_at": {
+                  "type": "string"
+                },
+                "due_date": {
+                  "type": "string"
+                },
+                "end_date": {
+                  "type": "string"
+                },
+                "hex_color": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "identifier": {
+                  "type": "string"
+                },
+                "index": {
+                  "type": "integer"
+                },
+                "is_favorite": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "null"
+                },
+                "percent_done": {
+                  "type": "integer"
+                },
+                "position": {
+                  "type": "integer"
+                },
+                "positions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "position": {
+                        "type": "integer"
+                      },
+                      "project_view_id": {
+                        "type": "integer"
+                      },
+                      "task_id": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "position",
+                      "project_view_id",
+                      "task_id"
+                    ]
+                  }
+                },
+                "priority": {
+                  "type": "integer"
+                },
+                "project_id": {
+                  "type": "integer"
+                },
+                "reactions": {
+                  "type": "null"
+                },
+                "related_tasks": {
+                  "type": "null"
+                },
+                "reminders": {
+                  "type": "null"
+                },
+                "repeat_after": {
+                  "type": "integer"
+                },
+                "repeat_mode": {
+                  "type": "integer"
+                },
+                "start_date": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "updated": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "assignees",
+                "attachments",
+                "bucket_id",
+                "cover_image_attachment_id",
+                "created",
+                "created_by",
+                "description",
+                "done",
+                "done_at",
+                "due_date",
+                "end_date",
+                "hex_color",
+                "id",
+                "identifier",
+                "index",
+                "is_favorite",
+                "labels",
+                "percent_done",
+                "position",
+                "positions",
+                "priority",
+                "project_id",
+                "reactions",
+                "related_tasks",
+                "reminders",
+                "repeat_after",
+                "repeat_mode",
+                "start_date",
+                "title",
+                "updated"
+              ]
+            }
+          }
+        },
+        "required": [
+          "tasks"
+        ]
+      },
+      "status_codes": [
+        201
+      ],
+      "sample_count": 3
+    },
+    {
+      "name": "get_projects_by_id_views_by_id2_buckets",
+      "method": "GET",
+      "path": "/api/v2/projects/{id}/views/{id2}/buckets",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [
+        "id",
+        "id2"
+      ],
+      "query_schema": null,
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer"
+                },
+                "created": {
+                  "type": "string"
+                },
+                "created_by": {
+                  "type": "object",
+                  "properties": {
+                    "created": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "updated": {
+                      "type": "string"
+                    },
+                    "username": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "created",
+                    "id",
+                    "name",
+                    "updated",
+                    "username"
+                  ]
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "limit": {
+                  "type": "integer"
+                },
+                "position": {
+                  "type": "integer"
+                },
+                "project_view_id": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "updated": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "count",
+                "created",
+                "created_by",
+                "id",
+                "limit",
+                "position",
+                "project_view_id",
+                "title",
+                "updated"
+              ]
+            }
+          },
+          "page": {
+            "type": "integer"
+          },
+          "per_page": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "total_pages": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "$schema",
+          "items",
+          "page",
+          "per_page",
+          "total",
+          "total_pages"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 4
+    },
+    {
+      "name": "get_projects_by_id_views_by_id2_tasks",
+      "method": "GET",
+      "path": "/api/v2/projects/{id}/views/{id2}/tasks",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [
+        "id",
+        "id2"
+      ],
+      "query_schema": {
+        "type": "object",
+        "properties": {
+          "expand": {
+            "type": "string"
+          },
+          "filter": {
+            "type": "string"
+          },
+          "filter_include_nulls": {
+            "type": "string"
+          },
+          "filter_timezone": {
+            "type": "string"
+          },
+          "order_by": {
+            "type": "string"
+          },
+          "page": {
+            "type": "string"
+          },
+          "q": {
+            "type": "string"
+          },
+          "sort_by": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expand",
+          "filter",
+          "filter_include_nulls",
+          "filter_timezone",
+          "order_by",
+          "page",
+          "q",
+          "sort_by"
+        ]
+      },
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "assignees": {
+                  "type": "null"
+                },
+                "attachments": {
+                  "type": "null"
+                },
+                "bucket_id": {
+                  "type": "integer"
+                },
+                "comment_count": {
+                  "type": "integer"
+                },
+                "cover_image_attachment_id": {
+                  "type": "integer"
+                },
+                "created": {
+                  "type": "string"
+                },
+                "created_by": {
+                  "type": "object",
+                  "properties": {
+                    "created": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "updated": {
+                      "type": "string"
+                    },
+                    "username": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "created",
+                    "id",
+                    "name",
+                    "updated",
+                    "username"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "done_at": {
+                  "type": "string"
+                },
+                "due_date": {
+                  "type": "string"
+                },
+                "end_date": {
+                  "type": "string"
+                },
+                "hex_color": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "identifier": {
+                  "type": "string"
+                },
+                "index": {
+                  "type": "integer"
+                },
+                "is_favorite": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "created": {
+                        "type": "string"
+                      },
+                      "created_by": {
+                        "type": "object",
+                        "properties": {
+                          "created": {
+                            "type": "string"
+                          },
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "updated": {
+                            "type": "string"
+                          },
+                          "username": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "created",
+                          "id",
+                          "name",
+                          "updated",
+                          "username"
+                        ]
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "hex_color": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "updated": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "created",
+                      "created_by",
+                      "description",
+                      "hex_color",
+                      "id",
+                      "title",
+                      "updated"
+                    ]
+                  }
+                },
+                "percent_done": {
+                  "type": "integer"
+                },
+                "position": {
+                  "type": "integer"
+                },
+                "priority": {
+                  "type": "integer"
+                },
+                "project_id": {
+                  "type": "integer"
+                },
+                "reactions": {
+                  "type": "null"
+                },
+                "related_tasks": {
+                  "type": "object",
+                  "properties": {},
+                  "required": []
+                },
+                "reminders": {
+                  "type": "null"
+                },
+                "repeat_after": {
+                  "type": "integer"
+                },
+                "repeat_mode": {
+                  "type": "integer"
+                },
+                "start_date": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "updated": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "assignees",
+                "attachments",
+                "bucket_id",
+                "comment_count",
+                "cover_image_attachment_id",
+                "created",
+                "created_by",
+                "description",
+                "done",
+                "done_at",
+                "due_date",
+                "end_date",
+                "hex_color",
+                "id",
+                "identifier",
+                "index",
+                "is_favorite",
+                "labels",
+                "percent_done",
+                "position",
+                "priority",
+                "project_id",
+                "reactions",
+                "related_tasks",
+                "reminders",
+                "repeat_after",
+                "repeat_mode",
+                "start_date",
+                "title",
+                "updated"
+              ]
+            }
+          },
+          "page": {
+            "type": "integer"
+          },
+          "per_page": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "total_pages": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "$schema",
+          "items",
+          "page",
+          "per_page",
+          "total",
+          "total_pages"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 11
+    },
+    {
+      "name": "get_tasks",
+      "method": "GET",
+      "path": "/api/v2/tasks",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": {
+        "type": "object",
+        "properties": {
+          "expand": {
+            "type": "string"
+          },
+          "filter": {
+            "type": "string"
+          },
+          "filter_include_nulls": {
+            "type": "string"
+          },
+          "filter_timezone": {
+            "type": "string"
+          },
+          "order_by": {
+            "type": "string"
+          },
+          "page": {
+            "type": "string"
+          },
+          "per_page": {
+            "type": "string"
+          },
+          "q": {
+            "type": "string"
+          },
+          "sort_by": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "page"
+        ]
+      },
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "assignees": {
+                  "type": "null"
+                },
+                "attachments": {
+                  "type": "null"
+                },
+                "bucket_id": {
+                  "type": "integer"
+                },
+                "comment_count": {
+                  "type": "integer"
+                },
+                "cover_image_attachment_id": {
+                  "type": "integer"
+                },
+                "created": {
+                  "type": "string"
+                },
+                "created_by": {
+                  "type": "object",
+                  "properties": {
+                    "created": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "updated": {
+                      "type": "string"
+                    },
+                    "username": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "created",
+                    "id",
+                    "name",
+                    "updated",
+                    "username"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                },
+                "done_at": {
+                  "type": "string"
+                },
+                "due_date": {
+                  "type": "string"
+                },
+                "end_date": {
+                  "type": "string"
+                },
+                "hex_color": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "identifier": {
+                  "type": "string"
+                },
+                "index": {
+                  "type": "integer"
+                },
+                "is_favorite": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "null"
+                },
+                "percent_done": {
+                  "type": "integer"
+                },
+                "position": {
+                  "type": "integer"
+                },
+                "priority": {
+                  "type": "integer"
+                },
+                "project_id": {
+                  "type": "integer"
+                },
+                "reactions": {
+                  "type": "null"
+                },
+                "related_tasks": {
+                  "type": "object",
+                  "properties": {},
+                  "required": []
+                },
+                "reminders": {
+                  "type": "null"
+                },
+                "repeat_after": {
+                  "type": "integer"
+                },
+                "repeat_mode": {
+                  "type": "integer"
+                },
+                "start_date": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "updated": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "assignees",
+                "attachments",
+                "bucket_id",
+                "cover_image_attachment_id",
+                "created",
+                "created_by",
+                "description",
+                "done",
+                "done_at",
+                "due_date",
+                "end_date",
+                "hex_color",
+                "id",
+                "identifier",
+                "index",
+                "is_favorite",
+                "labels",
+                "percent_done",
+                "position",
+                "priority",
+                "project_id",
+                "reactions",
+                "related_tasks",
+                "reminders",
+                "repeat_after",
+                "repeat_mode",
+                "start_date",
+                "title",
+                "updated"
+              ]
+            }
+          },
+          "page": {
+            "type": "integer"
+          },
+          "per_page": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "total_pages": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "$schema",
+          "items",
+          "page",
+          "per_page",
+          "total",
+          "total_pages"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 6
+    },
+    {
+      "name": "delete_tasks_by_id",
+      "method": "DELETE",
+      "path": "/api/v2/tasks/{id}",
+      "kind": "write",
+      "kind_source": "inferred",
+      "path_params": [
+        "id"
+      ],
+      "query_schema": null,
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": null,
+      "status_codes": [
+        204
+      ],
+      "sample_count": 1
+    },
+    {
+      "name": "get_tasks_by_id",
+      "method": "GET",
+      "path": "/api/v2/tasks/{id}",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [
+        "id"
+      ],
+      "query_schema": {
+        "type": "object",
+        "properties": {
+          "expand": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expand"
+        ]
+      },
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "assignees": {
+            "type": "null"
+          },
+          "attachments": {
+            "type": "null"
+          },
+          "bucket_id": {
+            "type": "integer"
+          },
+          "buckets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer"
+                },
+                "created": {
+                  "type": "string"
+                },
+                "created_by": {
+                  "type": "null"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "limit": {
+                  "type": "integer"
+                },
+                "position": {
+                  "type": "integer"
+                },
+                "project_view_id": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "updated": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "count",
+                "created",
+                "created_by",
+                "id",
+                "limit",
+                "position",
+                "project_view_id",
+                "title",
+                "updated"
+              ]
+            }
+          },
+          "cover_image_attachment_id": {
+            "type": "integer"
+          },
+          "created": {
+            "type": "string"
+          },
+          "created_by": {
+            "type": "object",
+            "properties": {
+              "created": {
+                "type": "string"
+              },
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "updated": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "created",
+              "id",
+              "name",
+              "updated",
+              "username"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "done_at": {
+            "type": "string"
+          },
+          "due_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "hex_color": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "index": {
+            "type": "integer"
+          },
+          "is_favorite": {
+            "type": "boolean"
+          },
+          "labels": {
+            "type": "null"
+          },
+          "max_permission": {
+            "type": "integer"
+          },
+          "percent_done": {
+            "type": "integer"
+          },
+          "position": {
+            "type": "integer"
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "project_id": {
+            "type": "integer"
+          },
+          "reactions": {
+            "type": "null"
+          },
+          "related_tasks": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "reminders": {
+            "type": "null"
+          },
+          "repeat_after": {
+            "type": "integer"
+          },
+          "repeat_mode": {
+            "type": "integer"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "subscription": {
+            "type": "object",
+            "properties": {
+              "created": {
+                "type": "string"
+              },
+              "entity": {
+                "type": "string"
+              },
+              "entity_id": {
+                "type": "integer"
+              },
+              "id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "created",
+              "entity",
+              "entity_id",
+              "id"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "$schema",
+          "assignees",
+          "attachments",
+          "bucket_id",
+          "buckets",
+          "cover_image_attachment_id",
+          "created",
+          "created_by",
+          "description",
+          "done",
+          "done_at",
+          "due_date",
+          "end_date",
+          "hex_color",
+          "id",
+          "identifier",
+          "index",
+          "is_favorite",
+          "labels",
+          "max_permission",
+          "percent_done",
+          "position",
+          "priority",
+          "project_id",
+          "reactions",
+          "related_tasks",
+          "reminders",
+          "repeat_after",
+          "repeat_mode",
+          "start_date",
+          "subscription",
+          "title",
+          "updated"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 4
+    },
+    {
+      "name": "patch_tasks_by_id",
+      "method": "PATCH",
+      "path": "/api/v2/tasks/{id}",
+      "kind": "write",
+      "kind_source": "inferred",
+      "path_params": [
+        "id"
+      ],
+      "query_schema": null,
+      "request_content_type": "application/json-patch+json",
+      "request_schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "value": {
+              "type": [
+                "array",
+                "boolean",
+                "integer",
+                "string"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "path",
+            "value"
+          ]
+        }
+      },
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "assignees": {
+            "type": "array"
+          },
+          "attachments": {
+            "type": "null"
+          },
+          "bucket_id": {
+            "type": "integer"
+          },
+          "cover_image_attachment_id": {
+            "type": "integer"
+          },
+          "created": {
+            "type": "string"
+          },
+          "created_by": {
+            "type": "object",
+            "properties": {
+              "created": {
+                "type": "string"
+              },
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "updated": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "created",
+              "id",
+              "name",
+              "updated",
+              "username"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "done_at": {
+            "type": "string"
+          },
+          "due_date": {
+            "type": "string"
+          },
+          "end_date": {
+            "type": "string"
+          },
+          "hex_color": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "index": {
+            "type": "integer"
+          },
+          "is_favorite": {
+            "type": "boolean"
+          },
+          "labels": {
+            "type": "null"
+          },
+          "percent_done": {
+            "type": "integer"
+          },
+          "position": {
+            "type": "integer"
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "project_id": {
+            "type": "integer"
+          },
+          "reactions": {
+            "type": "null"
+          },
+          "related_tasks": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "reminders": {
+            "type": "null"
+          },
+          "repeat_after": {
+            "type": "integer"
+          },
+          "repeat_mode": {
+            "type": "integer"
+          },
+          "start_date": {
+            "type": "string"
+          },
+          "subscription": {
+            "type": "object",
+            "properties": {
+              "created": {
+                "type": "string"
+              },
+              "entity": {
+                "type": "string"
+              },
+              "entity_id": {
+                "type": "integer"
+              },
+              "id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "created",
+              "entity",
+              "entity_id",
+              "id"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "$schema",
+          "assignees",
+          "attachments",
+          "bucket_id",
+          "cover_image_attachment_id",
+          "created",
+          "created_by",
+          "description",
+          "done",
+          "done_at",
+          "due_date",
+          "end_date",
+          "hex_color",
+          "id",
+          "identifier",
+          "index",
+          "is_favorite",
+          "labels",
+          "percent_done",
+          "position",
+          "priority",
+          "project_id",
+          "reactions",
+          "related_tasks",
+          "reminders",
+          "repeat_after",
+          "repeat_mode",
+          "start_date",
+          "subscription",
+          "title",
+          "updated"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 4
+    },
+    {
+      "name": "get_tasks_by_id_comments",
+      "method": "GET",
+      "path": "/api/v2/tasks/{id}/comments",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [
+        "id"
+      ],
+      "query_schema": {
+        "type": "object",
+        "properties": {
+          "order_by": {
+            "type": "string"
+          },
+          "page": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_by",
+          "page"
+        ]
+      },
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "per_page": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "total_pages": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "$schema",
+          "items",
+          "page",
+          "per_page",
+          "total",
+          "total_pages"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 4
+    },
+    {
+      "name": "post_tasks_by_id_comments",
+      "method": "POST",
+      "path": "/api/v2/tasks/{id}/comments",
+      "kind": "write",
+      "kind_source": "inferred",
+      "path_params": [
+        "id"
+      ],
+      "query_schema": null,
+      "request_content_type": "application/json",
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "comment"
+        ]
+      },
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "author": {
+            "type": "object",
+            "properties": {
+              "created": {
+                "type": "string"
+              },
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "updated": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "created",
+              "id",
+              "name",
+              "updated",
+              "username"
+            ]
+          },
+          "comment": {
+            "type": "string"
+          },
+          "created": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "reactions": {
+            "type": "null"
+          },
+          "updated": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author",
+          "comment",
+          "created",
+          "id",
+          "reactions",
+          "updated"
+        ]
+      },
+      "status_codes": [
+        201
+      ],
+      "sample_count": 1
+    },
+    {
+      "name": "post_tasks_by_id_labels",
+      "method": "POST",
+      "path": "/api/v2/tasks/{id}/labels",
+      "kind": "write",
+      "kind_source": "inferred",
+      "path_params": [
+        "id"
+      ],
+      "query_schema": null,
+      "request_content_type": "application/json",
+      "request_schema": {
+        "type": "object",
+        "properties": {
+          "label_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "label_id"
+        ]
+      },
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "created": {
+            "type": "string"
+          },
+          "label_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "created",
+          "label_id"
+        ]
+      },
+      "status_codes": [
+        201
+      ],
+      "sample_count": 1
+    },
+    {
+      "name": "get_tasks_by_id_references",
+      "method": "GET",
+      "path": "/api/v2/tasks/{id}/references",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [
+        "id"
+      ],
+      "query_schema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "page"
+        ]
+      },
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "per_page": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "total_pages": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "$schema",
+          "items",
+          "page",
+          "per_page",
+          "total",
+          "total_pages"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 4
+    },
+    {
+      "name": "get_user",
+      "method": "GET",
+      "path": "/api/v2/user",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": null,
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "auth_provider": {
+            "type": "string"
+          },
+          "created": {
+            "type": "string"
+          },
+          "deletion_scheduled_at": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "is_admin": {
+            "type": "boolean"
+          },
+          "is_local_user": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "settings": {
+            "type": "object",
+            "properties": {
+              "default_project_id": {
+                "type": "integer"
+              },
+              "discoverable_by_email": {
+                "type": "boolean"
+              },
+              "discoverable_by_name": {
+                "type": "boolean"
+              },
+              "email_reminders_enabled": {
+                "type": "boolean"
+              },
+              "extra_settings_links": {
+                "type": "null"
+              },
+              "frontend_settings": {
+                "type": "null"
+              },
+              "language": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "overdue_tasks_reminders_enabled": {
+                "type": "boolean"
+              },
+              "overdue_tasks_reminders_time": {
+                "type": "string"
+              },
+              "timezone": {
+                "type": "string"
+              },
+              "week_start": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "default_project_id",
+              "discoverable_by_email",
+              "discoverable_by_name",
+              "email_reminders_enabled",
+              "extra_settings_links",
+              "frontend_settings",
+              "language",
+              "name",
+              "overdue_tasks_reminders_enabled",
+              "overdue_tasks_reminders_time",
+              "timezone",
+              "week_start"
+            ]
+          },
+          "updated": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "$schema",
+          "auth_provider",
+          "created",
+          "deletion_scheduled_at",
+          "email",
+          "id",
+          "is_admin",
+          "is_local_user",
+          "name",
+          "settings",
+          "updated",
+          "username"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 12
+    },
+    {
+      "name": "post_user_token_refresh",
+      "method": "POST",
+      "path": "/api/v2/user/token/refresh",
+      "kind": "write",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": null,
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "$schema": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "$schema",
+          "token"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 6
+    },
+    {
+      "name": "get_manifest_webmanifest",
+      "method": "GET",
+      "path": "/manifest.webmanifest",
+      "kind": "read",
+      "kind_source": "inferred",
+      "path_params": [],
+      "query_schema": null,
+      "request_content_type": null,
+      "request_schema": null,
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "background_color": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "display": {
+            "type": "string"
+          },
+          "icons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "purpose": {
+                  "type": "string"
+                },
+                "sizes": {
+                  "type": "string"
+                },
+                "src": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sizes",
+                "src",
+                "type"
+              ]
+            }
+          },
+          "lang": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "share_target": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "title",
+                  "url"
+                ]
+              }
+            },
+            "required": [
+              "action",
+              "method",
+              "params"
+            ]
+          },
+          "short_name": {
+            "type": "string"
+          },
+          "shortcuts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "short_name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "url"
+              ]
+            }
+          },
+          "start_url": {
+            "type": "string"
+          },
+          "theme_color": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "background_color",
+          "description",
+          "display",
+          "icons",
+          "lang",
+          "name",
+          "scope",
+          "share_target",
+          "short_name",
+          "shortcuts",
+          "start_url",
+          "theme_color"
+        ]
+      },
+      "status_codes": [
+        200
+      ],
+      "sample_count": 1
+    }
+  ]
+}

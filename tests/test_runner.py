@@ -101,3 +101,13 @@ def test_each_app_gets_a_system_prompt_about_itself():
     assert "licence portal" in portal and "Invoice Ninja" not in portal
     assert portal.endswith("OUTCOME: failed - you could not do it")
     assert "Invoice Ninja" not in system_for(None)
+
+
+async def test_script_knows_records_by_title_and_when_they_changed():
+    tools = FakeTools(lambda n, a: tool_call(name=n, args=a, output=json.dumps(
+        {"posts": [{"id": "p1", "title": "Soup", "updated_at": "2026-12-29T00:00:00.000Z"}]})))
+    script = {"calls": [{"tool": "look"}, {"tool": "edit", "args": {
+        "id": "$Soup", "body": [{"updated_at": "$Soup.updated_at"}]}}], "answer": "ok"}
+    await ScriptedAgent("reference").run(task(reference=script), tools)
+    assert tools.calls[1] == ("edit", {"id": "p1", "body": [
+        {"updated_at": "2026-12-29T00:00:00.000Z"}]})

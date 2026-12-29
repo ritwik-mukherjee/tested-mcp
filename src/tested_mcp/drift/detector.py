@@ -157,7 +157,10 @@ class Probe(BaseModel):
 
 
 def _first_id(body: Any) -> Any:
-    rows = body.get("data") if isinstance(body, dict) else body
+    """From the main list, which apps call data, items, posts and so on."""
+    rows = body if isinstance(body, list) else \
+        next((v for v in body.values() if isinstance(v, list)), None) \
+        if isinstance(body, dict) else None
     return rows[0].get("id") if isinstance(rows, list) and rows and isinstance(rows[0], dict) \
         else None
 

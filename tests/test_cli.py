@@ -46,3 +46,15 @@ def test_scrub_writes_clean_copy(tmp_path):
     out = tmp_path / "o.scrubbed.har"
     assert run(app, ["scrub", str(src), "--out", str(out)]).exit_code == 0
     assert "zz-secret" not in out.read_text()
+
+
+def test_ingest_warns_when_the_capture_lost_a_request_body(tmp_path):
+    """Chromium leaves some bodies out of a HAR. The tool would silently have nothing to fill in."""
+    lost = entry("POST", "http://a.local/api/items", headers={"Content-Length": "42"}, resp={"id": 1})
+    kept = entry("POST", "http://a.local/api/notes", headers={"Content-Length": "9"},
+                 req={"a": 1}, resp={"id": 1})
+    r = CliRunner().invoke(app, ["ingest", str(write_har(tmp_path, lost, kept)), "--name", "a",
+                                 "--out", str(tmp_path / "s.json")])
+    assert r.exit_code == 0
+    assert "POST /api/items" in r.output
+    assert "/api/notes" not in r.output

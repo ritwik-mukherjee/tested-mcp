@@ -69,6 +69,18 @@ def _request_body(entry: dict) -> tuple[str | None, Any]:
         return content_type, None
 
 
+def lost_bodies(har: dict) -> list[str]:
+    """Endpoints that were sent a body the capture didn't keep. Chromium drops some kinds."""
+    lost = set()
+    for entry in har["log"]["entries"]:
+        request = entry["request"]
+        length = next((h["value"] for h in request.get("headers", [])
+                       if h["name"].lower() == "content-length"), "0")
+        if is_api_call(entry) and length not in ("", "0") and not request.get("postData"):
+            lost.add(f"{request['method'].upper()} {urlsplit(_url(entry)).path}")
+    return sorted(lost)
+
+
 def _succeeded(entry: dict) -> bool:
     return entry["response"]["status"] < 400
 

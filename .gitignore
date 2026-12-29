@@ -10,6 +10,7 @@ __pycache__/
 *.session.json
 .DS_Store
 targets/*/seed.sql
+targets/*/seed.db
 benchmarks/**/runs/
 
 # Local leftovers with machine-specific paths.

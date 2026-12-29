@@ -276,3 +276,61 @@ def test_session_loads_from_file_or_env(tmp_path, spec, monkeypatch):
     assert Session.load(spec, f).headers == {"X-API-TOKEN": "a"}
     monkeypatch.setenv("TESTED_MCP_HEADER_X_API_TOKEN", "b")
     assert Session.load(spec, None).headers == {"x-api-token": "b"}
+
+
+# --- apps that save lists of changes, or wrap their fields ---
+
+@pytest.fixture
+def patch_spec():
+    e = entry("PATCH", f"{APP}/api/tasks/1", resp={"id": 1},
+              req=[{"op": "add", "path": "/done", "value": True},
+                   {"op": "add", "path": "/title", "value": "x"}])
+    e["request"]["postData"]["mimeType"] = "application/json-patch+json"
+    return build_spec(har(e), name="demo")
+
+
+async def test_a_body_that_is_a_list_of_changes_is_sent_as_the_app_sends_it(patch_spec, tmp_path):
+    async def yes(_):
+        return True
+
+    app = App()
+    body = [{"op": "add", "path": "/done", "value": True}]
+    out, failed = await call(server_for(patch_spec, app, tmp_path, approver=yes),
+                             "patch_tasks_by_id", {"id": 1, "body": body, "dry_run": False})
+    assert not failed, out
+    assert app.requests[0].headers["content-type"] == "application/json-patch+json"
+    assert json.loads(app.requests[0].content) == body
+
+
+async def test_the_body_must_have_the_shape_the_app_uses(spec, patch_spec, tmp_path):
+    out, failed = await call(server_for(patch_spec, App(), tmp_path), "patch_tasks_by_id",
+                             {"id": 1, "body": {"done": True}})
+    assert failed and "list" in out["hint"]
+    out, failed = await call(server_for(spec, App(), tmp_path), "put_items_by_id",
+                             {"id": 1, "body": [{"name": "x"}]})
+    assert failed and "object" in out["hint"]
+
+
+async def test_only_updates_to_one_record_promise_to_keep_omitted_fields(tmp_path):
+    """Some apps create with PUT, where there is no current value to keep."""
+    made = build_spec(har(
+        entry("PUT", f"{APP}/api/projects", req={"title": "x"}, resp={"id": 1}),
+        entry("PUT", f"{APP}/api/projects/1", req={"title": "x"}, resp={"id": 1})), name="d")
+    async with Client(server_for(made, App(), tmp_path)) as c:
+        notes = {t.name: t.input_schema["properties"]["body"]["description"]
+                 for t in (await c.list_tools()).tools}
+    assert "Omitted" not in notes["put_projects"]
+    assert "Omitted" in notes["put_projects_by_id"]
+
+
+async def test_config_can_pick_fields_inside_a_wrapper(tmp_path):
+    wrapped = build_spec(har(entry("POST", f"{APP}/api/posts", resp={"id": 1}, req={
+        "posts": [{"title": "x", "status": "draft", "uuid": "u"}], "meta": {"a": 1}})), name="d")
+    config = ServerConfig(tools={"post_posts": ToolConfig(body=["posts.title", "posts.status"])})
+    async with Client(server_for(wrapped, App(), tmp_path, config=config)) as c:
+        body = (await c.list_tools()).tools[0].input_schema["properties"]["body"]
+    assert set(body["properties"]) == {"posts"}
+    assert set(body["properties"]["posts"]["items"]["properties"]) == {"title", "status"}
+    with pytest.raises(ValueError, match="posts.nope"):
+        server_for(wrapped, App(), tmp_path, config=ServerConfig(
+            tools={"post_posts": ToolConfig(body=["posts.nope"])}))

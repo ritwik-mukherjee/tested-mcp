@@ -1,0 +1,11 @@
+# The only requests `tested-mcp drift probe` may send. All are GETs, with the parameters the real
+# app uses, because `expand` changes which fields come back.
+- {tool: get_info}
+- {tool: get_user}
+- {tool: get_projects, query: {is_archived: "true", expand: permissions, page: 1}}
+- {tool: get_projects_by_id, id_from: get_projects}
+- {tool: get_tasks, query: {per_page: 1, page: 1}}
+- {tool: get_tasks_by_id, id_from: get_tasks, query: {expand: [reactions, is_unread, buckets]}}
+- {tool: get_tasks_by_id_comments, id_from: get_tasks, query: {order_by: asc, page: 1}}
+- {tool: get_labels, query: {page: 1}}
+- {tool: get_notifications, query: {page: 1, per_page: 20}}

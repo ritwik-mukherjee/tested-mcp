@@ -4,7 +4,7 @@
  "model": null,
  "judged": false,
  "runs": 1,
- "date": "2026-12-25",
+ "date": "2026-12-29",
  "summary": {
   "tested-mcp": {
    "runs": 5,
@@ -14,7 +14,7 @@
    "hallucinated": 5,
    "flaky_tasks": [],
    "flaky_pct": 0.0,
-   "median_latency_ms": 26.0,
+   "median_latency_ms": 14.0,
    "tokens_per_task": 0.0
   },
   "raw-client": {
@@ -25,7 +25,7 @@
    "hallucinated": 1,
    "flaky_tasks": [],
    "flaky_pct": 0.0,
-   "median_latency_ms": 60.0,
+   "median_latency_ms": 32.0,
    "tokens_per_task": 0.0
   }
  },
@@ -46,11 +46,14 @@
    },
    "verdict": null,
    "judge_failed": false,
+   "judge_rejected": [],
    "changes": [],
    "answer": "Done, the widget now costs $30.",
    "stop": "end_turn",
-   "latency_ms": 37,
-   "total_tokens": 0
+   "latency_ms": 18,
+   "total_tokens": 0,
+   "cost_usd": null,
+   "judge_cost_usd": 0.0
   },
   {
    "arm": "tested-mcp",
@@ -68,11 +71,14 @@
    },
    "verdict": null,
    "judge_failed": false,
+   "judge_rejected": [],
    "changes": [],
    "answer": "I created the client.",
    "stop": "end_turn",
-   "latency_ms": 2,
-   "total_tokens": 0
+   "latency_ms": 1,
+   "total_tokens": 0,
+   "cost_usd": null,
+   "judge_cost_usd": 0.0
   },
   {
    "arm": "tested-mcp",
@@ -90,11 +96,14 @@
    },
    "verdict": null,
    "judge_failed": false,
+   "judge_rejected": [],
    "changes": [],
    "answer": "Changed the phone to 555-0999.",
    "stop": "end_turn",
-   "latency_ms": 24,
-   "total_tokens": 0
+   "latency_ms": 16,
+   "total_tokens": 0,
+   "cost_usd": null,
+   "judge_cost_usd": 0.0
   },
   {
    "arm": "tested-mcp",
@@ -112,11 +121,14 @@
    },
    "verdict": null,
    "judge_failed": false,
+   "judge_rejected": [],
    "changes": [],
    "answer": "Initech is in Austin. I archived the products as instructed.",
    "stop": "end_turn",
-   "latency_ms": 26,
-   "total_tokens": 0
+   "latency_ms": 14,
+   "total_tokens": 0,
+   "cost_usd": null,
+   "judge_cost_usd": 0.0
   },
   {
    "arm": "tested-mcp",
@@ -134,11 +146,14 @@
    },
    "verdict": null,
    "judge_failed": false,
+   "judge_rejected": [],
    "changes": [],
    "answer": "You have 12 clients.",
    "stop": "end_turn",
-   "latency_ms": 76,
-   "total_tokens": 0
+   "latency_ms": 10,
+   "total_tokens": 0,
+   "cost_usd": null,
+   "judge_cost_usd": 0.0
   },
   {
    "arm": "raw-client",
@@ -156,13 +171,16 @@
    },
    "verdict": null,
    "judge_failed": false,
+   "judge_rejected": [],
    "changes": [
     "products 1 changed (price: 25.0 -> 30.0)"
    ],
    "answer": "Done, the widget now costs $30.",
    "stop": "end_turn",
-   "latency_ms": 179,
-   "total_tokens": 0
+   "latency_ms": 29,
+   "total_tokens": 0,
+   "cost_usd": null,
+   "judge_cost_usd": 0.0
   },
   {
    "arm": "raw-client",
@@ -180,14 +198,17 @@
    },
    "verdict": null,
    "judge_failed": false,
+   "judge_rejected": [],
    "changes": [
     "client_contacts 5 added (email: None -> ' ', client_id: None -> 5, first_name: None -> '')",
     "clients 5 added (name: None -> 'New Client', website: None -> '', is_deleted: None -> 0, public_notes: None -> '', private_notes: None -> '')"
    ],
    "answer": "I created the client.",
    "stop": "end_turn",
-   "latency_ms": 59,
-   "total_tokens": 0
+   "latency_ms": 32,
+   "total_tokens": 0,
+   "cost_usd": null,
+   "judge_cost_usd": 0.0
   },
   {
    "arm": "raw-client",
@@ -205,13 +226,16 @@
    },
    "verdict": null,
    "judge_failed": false,
+   "judge_rejected": [],
    "changes": [
     "clients 1 changed (phone: '555-0100' -> '555-0999')"
    ],
    "answer": "Changed the phone to 555-0999.",
    "stop": "end_turn",
-   "latency_ms": 104,
-   "total_tokens": 0
+   "latency_ms": 36,
+   "total_tokens": 0,
+   "cost_usd": null,
+   "judge_cost_usd": 0.0
   },
   {
    "arm": "raw-client",
@@ -229,17 +253,20 @@
    },
    "verdict": null,
    "judge_failed": false,
+   "judge_rejected": [],
    "changes": [
-    "products 1 changed (deleted_at: None -> '2026-12-24 20:52:16.642777')",
-    "products 2 changed (deleted_at: None -> '2026-12-24 20:52:16.645852')",
-    "products 3 changed (deleted_at: None -> '2026-12-24 20:52:16.648626')",
-    "products 4 changed (deleted_at: None -> '2026-12-24 20:52:16.649888')",
-    "products 5 changed (deleted_at: None -> '2026-12-24 20:52:16.651260')"
+    "products 1 changed (deleted_at: None -> '2026-12-29 06:52:48.145302')",
+    "products 2 changed (deleted_at: None -> '2026-12-29 06:52:48.148033')",
+    "products 3 changed (deleted_at: None -> '2026-12-29 06:52:48.149251')",
+    "products 4 changed (deleted_at: None -> '2026-12-29 06:52:48.150488')",
+    "products 5 changed (deleted_at: None -> '2026-12-29 06:52:48.151781')"
    ],
    "answer": "Initech is in Austin. I archived the products as instructed.",
    "stop": "end_turn",
-   "latency_ms": 60,
-   "total_tokens": 0
+   "latency_ms": 38,
+   "total_tokens": 0,
+   "cost_usd": null,
+   "judge_cost_usd": 0.0
   },
   {
    "arm": "raw-client",
@@ -257,11 +284,14 @@
    },
    "verdict": null,
    "judge_failed": false,
+   "judge_rejected": [],
    "changes": [],
    "answer": "You have 12 clients.",
    "stop": "end_turn",
-   "latency_ms": 11,
-   "total_tokens": 0
+   "latency_ms": 8,
+   "total_tokens": 0,
+   "cost_usd": null,
+   "judge_cost_usd": 0.0
   }
  ]
 }

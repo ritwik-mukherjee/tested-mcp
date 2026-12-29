@@ -1,0 +1,20 @@
+# Local Vikunja, a to-do and project app. One container with SQLite.
+name: tested-mcp-vikunja
+services:
+  app:
+    image: vikunja/vikunja:2.9.1
+    user: "0:0"  # A fresh volume belongs to root, and the image's own user can't write to it.
+    env_file: .env
+    environment:
+      VIKUNJA_SERVICE_PUBLICURL: http://localhost:8014/
+      VIKUNJA_SERVICE_TIMEZONE: UTC
+      VIKUNJA_DATABASE_TYPE: sqlite
+      VIKUNJA_DATABASE_PATH: /db/vikunja.db
+      VIKUNJA_FILES_BASEPATH: /db/files
+      # Every eval run signs in. The default allows 10 sign-ins a minute.
+      VIKUNJA_RATELIMIT_NOAUTHLIMIT: "1000"
+      VIKUNJA_MAILER_ENABLED: "false"
+    ports: ["127.0.0.1:8014:3456"]
+    volumes: [db:/db]
+volumes:
+  db:
